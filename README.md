@@ -5,7 +5,7 @@
 The Limits of Economic Policy — Research Series, Paper II. Paper I: [The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation](https://github.com/tatashbar/limits-of-economic-reform). Paper III: [The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation](https://github.com/tatashbar/limits-of-policy-counterfactuals).
 
 Tohid Atashbar. Version 1.0, 18 December 2026. Not yet peer reviewed.
-DOI: (added after the first release)
+DOI: https://doi.org/10.5281/zenodo.25374124 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25374125
 
 ## What this is
 
