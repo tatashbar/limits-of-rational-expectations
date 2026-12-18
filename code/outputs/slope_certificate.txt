@@ -1,0 +1,11 @@
+V_20(0) = 626045/6291456 = 0.09950717290242513
+PASS V_20(0) = 626045/6291456
+no-test slope (1-beta)/mu = 3/4
+lower 3/4(1+V20) = 6917501/8388608 0.8246303796768188
+upper           = 13847293/16777216 0.8253629803657532
+PASS bounds 6917501/8388608 and 13847293/16777216
+PASS enclosure (0.82463, 0.82537)
+20-step grid optimum: first actions ['275/1024', '221/1024', '65/256', '1/2', '1/2'] ... final stock 1
+uncapped informed value (no cap at one) = 3/32 = 0.09375
+PASS uncapped value 3/32, below the capped lower bound V_20(0)
+RESULT: PASS

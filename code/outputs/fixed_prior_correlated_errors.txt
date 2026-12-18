@@ -1,0 +1,18 @@
+== Part 1 ==
+PASS b = 6/13
+PASS frontier of Theorem 1: r = b + (1-b) r/2 gives 12/19
+PASS tilted TV at Q(1) = 4/5 equals 3t/((1+t)(1+4t))
+PASS (1+t)(1+4t) - 9t = (2t-1)^2
+PASS max tilted TV on a 61 x 61 grid of Q(1) in [1/5,4/5], t in [1/2,2] is 1/3
+   attained at Q(1), t = ['4/5', '1/2'] (also Q(1) = 1/5, t = 2 by symmetry)
+PASS tilted TV(4/5, 1/2) = 1/3 and TV(1/5, 2) = 1/3
+PASS for fixed t, d/dq of the tilted subjective mass is t/(tq+1-q)^2 > 0
+PASS exact displacement (1/3)/(1 - (2/3)/2) = 1/2
+PASS 12/19 > 1/2 (fixing P lowers the free bound here)
+== Part 2 ==
+PASS Q_Z: sums to 1, hidden prior 1/2, signal pairs 1/4, min atom (1-4d)/8, every full row TV = d, posterior errors +-d Z_i, E_Z Q_Z = P (for rho = 0; the mean over Z is linear in Z)
+PASS E Z_i = 0 for every rho (so E_Z Q_Z = P) and E Z1 Z2 = rho (covariance d^2 [[1,rho],[rho,1]])
+PASS fixed game: objective profile 1/2; both types of agent i move by Delta_i = d(Z_i + gamma Z_j)/(1+gamma); D = d if Z1 = Z2 and D = d(1-gamma)/(1+gamma) otherwise; population-mean change d or 0
+PASS P(D = d) = (1+rho)/2 and P(D = d(1-gamma)/(1+gamma)) = (1-rho)/2
+PASS smallest 1-alpha upper bound is d(1-gamma)/(1+gamma) iff (1+rho)/2 <= alpha, else d
+RESULT: PASS

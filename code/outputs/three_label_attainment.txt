@@ -1,0 +1,11 @@
+case 0: symbolic identities ok; 1250 modulus checks, lower profile objective equilibrium; b=0.100000, r=['0.181818181818', '0.181818181818'], ||r||=0.181818181818182
+   matches the quadratic benchmark e/(1-gamma+gamma e)
+case 1: symbolic identities ok; 1250 modulus checks, lower profile objective equilibrium; b=0.136364, r=['0.380996116037', '0.331270465376'], ||r||=0.380996116037426
+case 2: symbolic identities ok; 46875 modulus checks, lower profile objective equilibrium; b=0.222222, r=['0.566698903601', '0.566698903601', '0.566698903601'], ||r||=0.566698903601281
+case 3: symbolic identities ok; 1250 modulus checks, lower profile objective equilibrium; b=0.121212, r=['0.570721494806', '0.6'], ||r||=0.6
+case 4: symbolic identities ok; 46875 modulus checks, lower profile objective equilibrium; b=0.250000, r=['0.366025403784', '0.366025403784', '0.366025403784'], ||r||=0.366025403784439
+   matches (sqrt(3)-1)/2 of the cubic example
+case 5: symbolic identities ok; 1250 modulus checks, lower profile objective equilibrium; b=0.833333, r=['0.5', '0.5'], ||r||=0.5
+Forward excess: the swapped laws give the same reply maps with the roles of P and Q exchanged.
+PASS attainment of ||r|| by the three-label economy in all six cases
+RESULT: PASS

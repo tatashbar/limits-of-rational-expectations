@@ -1,0 +1,9 @@
+PASS E S_T <= min(1, a/u) for T <= 24 on 300 random exact cases
+PASS E S_T >= min(1, a/u)/8 at T = floor(1/(2u))+1 (299 exact cases)
+  largest A(e)/upper bound seen: 0.384162
+PASS beta_- e <= A(e) <= beta_+[e + sqrt(e/(1-beta_+))] on 400 random members
+PASS no tests, gamma_k = 1-1/k, e_k = 1/k: limiting stock equals beta
+PASS gamma > 1: one positive investment followed by revelation saturates the stock
+  gamma = 0.9, h = a, actions in (0, 0.3]: max E S_T at T = 10, 100, 1000, 10000: ['0.458118', '0.0406673', '0.0037141', '4.56296e-7']
+PASS for gamma < 1 with positive hazard the maximal expected stock falls toward zero
+RESULT: PASS

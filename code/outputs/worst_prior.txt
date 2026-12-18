@@ -1,0 +1,22 @@
+PASS M(a) equals the permanent mean (exact, 3 x 265 points)
+PASS dM/da = n eta (1-eta a)^(n-1)[(n+1)a-1] (symbolic n)
+PASS neighbouring formulas agree at a = 1/n (symbolic eta, n = 1..30)
+PASS date-T mean: stated formulas and monotone in a (exact, T = 1..25)
+PASS f(a): closed form = tail sum = E min(1, a tau)^2 (exact)
+PASS second derivative formula, n = 1..20 (sympy)
+PASS 2-(n+1)a >= 0 on (1/(n+1), 1/n]
+PASS f continuous at reciprocals (exact, n = 1..199)
+PASS f(1/n) = 2 - 1/n - (4-1/n)(1-1/n)^n strictly decreasing for n = 2..3000
+PASS f(1) = 1 and f(1/2) = 5/8
+PASS inequalities of the proof: v' formula, v' >= v^2/2, 1 <= v <= log 4, 1+7v^2/4 > e^v, endpoint derivative > 0
+  largest (brute force - formula) over 200 budgets: 0
+PASS maximum of Theorem 25 agrees with brute force
+PASS A(1/4) = (sqrt(21)-4)/4
+PASS the prior 12/49 gives a = 1/7, and 12/49 < 1/4
+  B = 0.145643923739, floor(1/B) = 6, f(B) = 0.545440780903, f(1/7) = 0.546035674085
+PASS f(B) < 0.54545
+PASS f(1/7) = 3147787/5764801 > 0.54603
+  regret = 57190939/230592040 = 0.248017837042
+PASS regret (f(1/7) - 1/20)/2 rounds to 0.248018
+PASS the mean is larger at the budget than at 1/7 (largest prior maximizes the mean)
+RESULT: PASS

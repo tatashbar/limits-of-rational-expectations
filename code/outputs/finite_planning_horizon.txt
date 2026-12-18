@@ -1,0 +1,10 @@
+  max |Delta_j (recursion) - Delta_j (Bellman)| = 7.35e-15 ; max |A_j - Bellman argmax| = 1.09e-07
+PASS gap recursion with terminal payoff theta k
+PASS Bellman maximizer equals the first-order root
+PASS first-order expression has one sign change on (0,1]
+PASS beta q <= A_j <= A and A_j nondecreasing
+PASS A_j -> A (|A_300 - A| < 1e-6)
+PASS finite-horizon path weights reproduce the simulated terminal stock (200 exact cases)
+  stationary E min(1,A tau) = 0.6542900643; finite-horizon values: ['0.6542900185', '0.6542900643', '0.6542900643', '0.6542900643']
+PASS finite-horizon terminal mean converges to the stationary value
+RESULT: PASS

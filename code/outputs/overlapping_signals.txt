@@ -1,0 +1,50 @@
+== Objective model ==
+PASS posteriors (3/4,1/4,2/3,1/3)
+PASS objective joint minimum is 1/24
+== Common prior with the true likelihood ==
+PASS t=2 gives posteriors (6/7, 2/5, 4/5, 1/2)
+PASS posterior 1/2 for agent 2+ needs t=1/2
+PASS t=1/2: full conditional TV = |posterior shift| on all four cells
+PASS t=2/3: full conditional TV = |posterior shift| on all four cells
+PASS t=1: full conditional TV = |posterior shift| on all four cells
+PASS t=3/2: full conditional TV = |posterior shift| on all four cells
+PASS t=2: full conditional TV = |posterior shift| on all four cells
+PASS intersection of the four odds intervals is [1/2, 2]
+PASS cap binds at t=2 (cell 2-) and at t=1/2
+PASS errors at t=2: delta = (3/28, 3/20, 2/15, 1/6)
+PASS M block (1 -> 2) = [[23/84, 29/168], [11/60, 29/120]]
+PASS M block (2 -> 1) = [[11/40, 19/120], [3/16, 11/48]]
+PASS diagonal blocks of M are zero
+PASS (I-M)^{-1} delta = (2361, 2797, 2542, 2896)/10874
+PASS max entry = 1448/5437
+   1448/5437 = 0.2663233400772485
+PASS t=1/2 gives the same maximum (symmetry)
+PASS max_k r_k(t) <= 1448/5437 on a 61-point grid of [1/2, 2]
+PASS for t >= 1 the root increases coordinatewise in t (grid)
+PASS free-row least root solves c = 1/6 + (5/12)c, c = 2/7
+PASS (21): y is a P equilibrium
+PASS (21): y + r is a Q equilibrium
+PASS (21): y + r <= 1
+== One shared likelihood (prior fixed at 1/2) ==
+PASS initial likelihood rows (6,3,2,1)/12 and (1,2,3,6)/12
+PASS new likelihood rows sum to one and are positive
+PASS hidden prior unchanged
+PASS signal-pair probabilities unchanged
+PASS each full conditional changes by 1/12 on all four atoms
+PASS every TV cap binds (TV = 1/6)
+PASS overlap row sums (1-1/6)/2 = 5/12
+PASS least root constant 2/7
+PASS 2/7 > 1448/5437
+PASS joint floor 1/36 holds in both common-model examples
+   joint minima: common prior 1/36  shared likelihood 1/12
+PASS conditional-row atoms at least 1/100 in the examples
+   smallest conditional atom in the examples: 1/21
+   odds multipliers implied by the shared-likelihood posteriors: ['7/15', '15/7', '1', '1']
+PASS shared-likelihood posteriors need different odds multipliers
+== A single fixed game g_i = 1{theta=+1}/2 + x_j/2 ==
+   aligned move 5563/33176  opposed move 320/4147
+PASS aligned priors 2/3, 2/3 move the profile by 5563/33176
+PASS opposed priors 2/3, 1/3 move the profile by 320/4147
+PASS opposed rows respect the cap 1/6
+PASS both movements are below the class bound 1448/5437
+RESULT: PASS

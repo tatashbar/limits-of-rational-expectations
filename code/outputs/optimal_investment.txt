@@ -1,0 +1,11 @@
+PASS a^(1-p) G equals the polynomial used in the proof
+PASS G(beta) = beta(1-q)[d+K(1-p/2)beta^p]
+PASS dG/dq = -beta[d+K a^(p-1)((1-p)a+p beta/2)]
+PASS G'(a) = d + K a^p - K p (p-1) a^(p-2) N/2
+PASS dR/da = G/(d+K a^p)^2
+PASS q C1 - inner = N/2 + beta(1-h)Delta
+  max |Delta(Bellman) - min ratio| = 1.24e-14 ; max |argmax - root of G| = 3.12e-08
+PASS (22) and the optimal action agree with an independent Bellman iteration
+PASS Theorem 20 on 90 parameter sets x 11 priors (grid of 200 actions)
+PASS small-error response A(q) ~ displayed cases (relative error decreasing in q, < 1e-3 at q=1e-24; it is of order q^(p/(2-p)) for p<1)
+RESULT: PASS

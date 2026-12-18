@@ -1,0 +1,29 @@
+== Example 1 ==
+PASS Example 1: rows of agents 1, 2 unchanged; agent 3 TV = |d|; prior fixed; atoms >= 1/8; root max = |d| (frontier e)
+== Example 2 ==
+PASS h(0) = 0 and h(1) = 1
+PASS h increasing on a grid of step 1/400
+PASS h is 1.4-Lipschitz with slopes 1.4 and 0.4 on the grid
+PASS h subadditive on all grid pairs with a + b <= 1
+PASS overlap map 0.4 + 0.6 h has contraction factor 0.6 * 1.4 = 0.84
+PASS its fixed point is 1
+PASS h(0.998) = 0.9972
+PASS 0.4 + 0.6 h(0.998) < 0.999, so the other gap exceeds 0.998
+PASS also for any delta <= 0.4 (delta + (1 - delta) h(0.998) <= 0.4 + 0.6 h(0.998))
+PASS atoms at least 0.1 give state targets within 0.002/0.1 = 0.02 of the endpoint
+PASS h(0.4) = 0.36 and 0.02 + h(0.4) = 0.38 <= 0.4
+PASS h fails H(v) <= |v| (h(0.2) = 0.28 > 0.2)
+PASS h fails H(a v) >= a H(v) (h(0.4) < (2/3) h(0.6))
+== Example 3 ==
+PASS e = 1/4: sup_u min(e, u^2)/u = sqrt(e) = 1/2 (grid of u plus u = sqrt(e))
+PASS e = 1/4: V/(1+V) <= F <= V at every u
+PASS e = 1/16: sup_u min(e, u^2)/u = sqrt(e) = 1/4 (grid of u plus u = sqrt(e))
+PASS e = 1/16: V/(1+V) <= F <= V at every u
+PASS e = 1/100: sup_u min(e, u^2)/u = sqrt(e) = 1/10 (grid of u plus u = sqrt(e))
+PASS e = 1/100: V/(1+V) <= F <= V at every u
+PASS e = 1/10000: sup_u min(e, u^2)/u = sqrt(e) = 1/100 (grid of u plus u = sqrt(e))
+PASS e = 1/10000: V/(1+V) <= F <= V at every u
+PASS with kappa = 2 (t = 1/2) the tilted TV at Q(1) = 3/4 is 4/15 > 1/4, so V(1/4) >= 8/15 > sqrt(1/4): the value sqrt(e) uses unit stakes
+PASS atoms >= 1/4 when u <= 1/2 (u^2 <= 1/4)
+PASS strategic gap at v = (a, a): v_i - (1 - u) v_j = u a -> 0 as u -> 0 (a = 1, u = 10^-k)
+RESULT: PASS

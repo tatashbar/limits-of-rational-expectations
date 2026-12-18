@@ -1,0 +1,9 @@
+Part A: (16) before clipping equals (1-b) times (18); t kappa = b/(1-b)
+PASS Part A: identity between (18) and (16)
+Part B: bracket bounds 1-d <= U(1)-U(l+d)+U(l) <= K on 3000 exact cases
+PASS Part B: bracket bounds
+Part C: C1 490, C2 233, C3 180, C4 2340 checks on random classes (0 classes with a nonzero v <= H(v) skipped in C4)
+PASS Part C: inequalities C1 to C4 of the proof on random classes
+Part D: kappa unbounded with fixed width fails; kappa_n=n with width 1/n passes (sup decreasing to 0); the chain fails the gap test (last entry ~ 1 - 1/exp(1))
+PASS Part D: the three families
+RESULT: PASS

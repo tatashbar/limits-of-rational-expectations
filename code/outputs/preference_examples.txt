@@ -1,0 +1,7 @@
+class: bounds on m and utility range [-1,0] on 300 random exact marginals
+PASS the class: bounds on marginals and utility range
+special cases: b+(1-b)H; bhat formula; cubic utility; (sqrt3-1)/2 = 0.366025403784 and 1/2 in the K=3 class
+borrowing example: FOC x+kx^3=(2/3)(q-1/2); q=19/125 gives -29/125 and -1/5; the limit -11/50 binds only for k=0; curvature 1+3kx^2 in [1,4]; span 2/3; slope 2/3; endpoint signs (class K=4)
+risk comparison: x = [W-1+(2/3)(q-1/2)]/[1+(2/3)rho(1+3q)]; ARA rho/[1-rho(c-2)] rises with rho; |x| falls with rho at W=1
+PASS special cases, borrowing example and risk comparison
+RESULT: PASS

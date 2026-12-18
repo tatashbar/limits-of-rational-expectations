@@ -9,4 +9,39 @@ PASS normalized loss = 0.001 beta (V(1)-V(0)) - 0.0001
 PASS normalized loss > 0.2498
 D at eta = 1/1000, beta = 999/1000: 999/1999 = 0.49974987493746875
 PASS D = 999/1999
+
+Part 2: comparison with the welfare bound of Section 23
+PASS true probabilities (linear in s, a) lie in [0.001, 0.999], with both ends attained
+PASS subjective probabilities lie in [0.001, 0.998]
+Hessian of u: Matrix([[-1, 0], [0, -1/5000]])
+PASS u is jointly strictly concave (Hessian diag(-1, -1/5000), negative definite)
+PASS sup |u| on [0,1]^2 is m0 = 1 (u ranges over [-1/10000, 1])
+PASS sup |du/da| on [0,1]^2 is m1 = 1/5000 = 0.0002
+PASS subjective objective: transitions do not depend on a, so -a^2/10000 is maximized at a = 0
+PASS at action zero the subjective law coincides with the true law
+PASS policies g = 1 and g = 0 at every state: c = 1
+PASS for Bernoulli laws, sum p_i^2/q_i - 1 = (p - q)^2/(q(1 - q))
+KL(law under a=0 || law under a=1) : min q(1-q) = 999/1000000 ; bound (p-q)^2/(q(1-q)) <= 1/999
+KL(law under a=1 || law under a=0) : min q(1-q) = 999/1000000 ; bound (p-q)^2/(q(1-q)) <= 1/999
+PASS Bernoulli bound gives k* = 1/999 in both directions
+sup over 2001 grid states of the one-step divergence, a=0 w.r.t. a=1: 0.000386795028705 ; a=1 w.r.t. a=0: 0.000386795028705
+PASS the grid maxima are attained at end points (s = 1 and s = 0)
+PASS both one-step suprema are below k* = 1/999
+right side of (17) times 1 - beta, k* = 1/999: 0.00219899933291643 ; with the square root: 0.0633981065156784
+PASS 0.002198 <= right side < 0.002199 (< 0.0022)
+PASS 0.063398 <= right side with square root < 0.063399 (< 0.06342)
+PASS exact: 2 beta k* + m1 c = 0.0022, so the right side is below 0.0022
+PASS exact: (0.06342 - m1 c)^2 > (2 beta)^2 k*, so the right side with the square root is below 0.06342
+PASS the loss 9986003/39970000 exceeds both
+PASS stationary P(state 1) = 2/3 under a = 1 and 1/3 under a = 0
+PASS closed form pi + (P(s_1 = 1) - pi) (997/1000)^(t-1) equals the exact recursion for t <= 60, s0 in {0, 1/2, 1}
+s0 = 0 : divergences at t = 1: 0.000307354 / 0.000386795, 10: 0.00307692 / 0.00386053, 100: 0.0309187 / 0.0376482, 1000: 0.206104 / 0.210903, 10000: 0.231049 / 0.231049, 100000: 0.231049 / 0.231049
+s0 = 1/2 : divergences at t = 1: 2.0e-6 / 2.0e-6, 10: 0.000194685 / 0.000194685, 100: 0.0150038 / 0.0150038, 1000: 0.207892 / 0.207892, 10000: 0.231049 / 0.231049, 100000: 0.231049 / 0.231049
+s0 = 1 : divergences at t = 1: 0.000386795 / 0.000307354, 10: 0.00386053 / 0.00307692, 100: 0.0376482 / 0.0309187, 1000: 0.210903 / 0.206104, 10000: 0.231049 / 0.231049, 100000: 0.231049 / 0.231049
+PASS limit of the divergences, both directions: KL(2/3 || 1/3) = KL(1/3 || 2/3) = (1/3) ln 2
+PASS at t = 100000 the divergences agree with (1/3) ln 2 to 30 digits
+(1/3) ln 2 = 0.231049060187
+PASS (1/3) ln 2 = 0.231 to three decimals
+right side of (17) times 1 - beta at k = (1/3) ln 2: 0.412386349084 ; with the square root: 0.907695633857
+PASS these are 0.41 and 0.91 to two decimals, both above the loss
 RESULT: PASS

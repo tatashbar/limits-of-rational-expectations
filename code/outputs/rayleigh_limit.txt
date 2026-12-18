@@ -1,0 +1,11 @@
+p=0.500 eta=1.00: v = 0.037315, limits sqrt(pi v/2) = 0.24210, 2v = 0.07463
+   q=1e-03: E S/sqrt q = 0.24219, E S^2/q = 0.07624, P(x>=0.2)=0.5818[0.5851] P(x>=0.4)=0.1263[0.1172], median of sqrt(q)h(a)/a / (x/v) = 0.9737, second-moment bound ok
+   q=1e-04: E S/sqrt q = 0.23953, E S^2/q = 0.07426, P(x>=0.2)=0.5783[0.5851] P(x>=0.4)=0.1186[0.1172], median of sqrt(q)h(a)/a / (x/v) = 0.9917, second-moment bound ok
+   q=1e-05: E S/sqrt q = 0.23990, E S^2/q = 0.07405, P(x>=0.2)=0.5793[0.5851] P(x>=0.4)=0.1169[0.1172], median of sqrt(q)h(a)/a / (x/v) = 0.9974, second-moment bound ok
+PASS p=0.500 eta=1.00: relative errors at q=1e-5: mean 0.009, second moment 0.008, hazard ratio 0.0026
+p=0.333 eta=1.00: v = 0.024877, limits sqrt(pi v/2) = 0.19768, 2v = 0.04975
+   q=1e-03: E S/sqrt q = 0.16858, E S^2/q = 0.03918, P(x>=0.2)=0.3152[0.4476] P(x>=0.4)=0.0259[0.0401], median of sqrt(q)h(a)/a / (x/v) = 1.0255, second-moment bound ok
+   q=1e-04: E S/sqrt q = 0.17196, E S^2/q = 0.04059, P(x>=0.2)=0.3411[0.4476] P(x>=0.4)=0.0281[0.0401], median of sqrt(q)h(a)/a / (x/v) = 1.0213, second-moment bound ok
+   q=1e-05: E S/sqrt q = 0.17758, E S^2/q = 0.04273, P(x>=0.2)=0.3751[0.4476] P(x>=0.4)=0.0312[0.0401], median of sqrt(q)h(a)/a / (x/v) = 1.0148, second-moment bound ok
+PASS p=0.333 eta=1.00: relative errors at q=1e-5: mean 0.102, second moment 0.141, hazard ratio 0.0148
+RESULT: PASS

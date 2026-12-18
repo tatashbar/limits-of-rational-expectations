@@ -1,0 +1,23 @@
+   common-prior rows (t=2), class any_joint_table: solutions 1, positive True
+PASS common-prior rows feasible in class any_joint_table is True
+   common-prior rows (t=2), class common_prior: solutions 1, positive True
+PASS common-prior rows feasible in class common_prior is True
+   common-prior rows (t=2), class shared_likelihood: solutions 0, positive False
+PASS common-prior rows feasible in class shared_likelihood is False
+   shared-likelihood rows, class any_joint_table: solutions 1, positive True
+PASS shared-likelihood rows feasible in class any_joint_table is True
+   shared-likelihood rows, class common_prior: solutions 0, positive False
+PASS shared-likelihood rows feasible in class common_prior is False
+   shared-likelihood rows, class shared_likelihood: solutions 1, positive True
+PASS shared-likelihood rows feasible in class shared_likelihood is True
+   so neither shared class contains the other (example with overlapping signals)
+   opposed-prior rows, class any_joint_table: solutions 0, positive False
+PASS opposed-prior rows: no single joint table in class any_joint_table
+   opposed-prior rows, class common_prior: solutions 0, positive False
+PASS opposed-prior rows: no single joint table in class common_prior
+   opposed-prior rows, class shared_likelihood: solutions 0, positive False
+PASS opposed-prior rows: no single joint table in class shared_likelihood
+   (opposed priors are feasible only as separate rows: each agent's own prior with the true likelihood)
+PASS rows of both agents equal to P's rows force Pi = P (Cartesian support)
+PASS linear form of the TV cap equals 2 TV Pi(k) on all cells of both examples
+RESULT: PASS

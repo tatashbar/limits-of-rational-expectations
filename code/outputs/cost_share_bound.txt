@@ -1,0 +1,19 @@
+PASS beta=0.50 mu=0.50 h=a            q=e=0.2000: sup S on nulls 0.2185 <= B e/(beta mu) = 0.5000
+PASS beta=0.50 mu=0.50 h=a            q=e=0.1000: sup S on nulls 0.1105 <= B e/(beta mu) = 0.2500
+PASS beta=0.50 mu=1.00 h=a            q=e=0.4000: sup S on nulls 0.2050 <= B e/(beta mu) = 0.5000
+PASS beta=0.50 mu=1.00 h=a            q=e=0.2000: sup S on nulls 0.1045 <= B e/(beta mu) = 0.2500
+PASS beta=0.80 mu=0.30 h=a            q=e=0.0577: sup S on nulls 0.0785 <= B e/(beta mu) = 0.5000
+PASS beta=0.80 mu=0.30 h=a            q=e=0.0288: sup S on nulls 0.0395 <= B e/(beta mu) = 0.2500
+PASS beta=0.50 mu=0.50 h=0.5 a^2      q=e=0.2222: sup S on nulls 0.2215 <= B e/(beta mu) = 0.5000
+PASS beta=0.50 mu=0.50 h=0.5 a^2      q=e=0.1111: sup S on nulls 0.1105 <= B e/(beta mu) = 0.2500
+PASS beta=0.80 mu=0.60 h=a^1.5        q=e=0.1154: sup S on nulls 0.0390 <= B e/(beta mu) = 0.5000
+PASS beta=0.80 mu=0.60 h=a^1.5        q=e=0.0577: sup S on nulls 0.0195 <= B e/(beta mu) = 0.2500
+PASS beta=0.50 mu=0.50 h=0 (no test)  q=e=0.2500: sup S on nulls 0.2495 <= B e/(beta mu) = 0.5000
+PASS beta=0.50 mu=0.50 h=0 (no test)  q=e=0.1250: sup S on nulls 0.1245 <= B e/(beta mu) = 0.2500
+necessity illustration: mu=0.500  E S_inf = 0.0542
+necessity illustration: mu=0.100  E S_inf = 0.2614
+necessity illustration: mu=0.020  E S_inf = 0.6360
+necessity illustration: mu=0.005  E S_inf = 0.6373
+necessity illustration: mu=0.000  E S_inf = 0.6379
+PASS the long-run mean stock rises as the share mu falls to zero
+RESULT: PASS

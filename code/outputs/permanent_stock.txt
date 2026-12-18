@@ -1,0 +1,10 @@
+PASS closed form equals the series of its definition (exact, 20 rational cases)
+PASS floating-point closed form agrees with the exact value to 1e-12
+values at a = 0.1:  h=a^2 0.956179, h=a 0.651322, h=sqrt(a) 0.309163, h=0.25 0.377475
+values at a = 1e-5: h=a^2 0.999995, h=a 0.632122, h=sqrt(a) 0.003162, h=0.25 0.000040
+PASS values at a = 0.1 are 0.956, 0.651, 0.309, 0.377 (three decimals)
+PASS at a = 1e-5: h = a^2 near 1, h = a near 1 - exp(-1), h = sqrt(a) and h = 0.25 near 0
+PASS the curves for h = sqrt(a) and h = 0.25 cross once on the plotted range
+PASS every value lies in [0, 1]
+wrote paper\permanent_stock.pdf
+RESULT: PASS

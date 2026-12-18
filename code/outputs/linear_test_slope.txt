@@ -1,0 +1,20 @@
+D(0) from the informed grid program (n=4096): 0.099507 (certified bracket: [0.099507, 0.100484])
+h(a) = a, lambda = 1.00: predicted slope (1-beta)/mu (1+lambda D(0)) = 0.82463
+   q=1e-02: E S_inf/q = 0.81980, null limit s/q = 0.82250, P(reveal)/q = 0.81980 (predicted 0.82463)
+   q=1e-03: E S_inf/q = 0.82223, null limit s/q = 0.82250, P(reveal)/q = 0.82223 (predicted 0.82463)
+   q=1e-04: E S_inf/q = 0.82247, null limit s/q = 0.82250, P(reveal)/q = 0.82247 (predicted 0.82463)
+   q=1e-04, grid q/2000: E S_inf/q = 0.82397, s/q = 0.82400, P(reveal)/q = 0.82397
+PASS h(a) = a: error at q=1e-4 (fine grid) 6.58e-04
+h(a) = a(1+a)/2, lambda = 0.50: predicted slope (1-beta)/mu (1+lambda D(0)) = 0.78732
+   q=1e-02: E S_inf/q = 0.78377, null limit s/q = 0.78500, P(reveal)/q = 0.39250 (predicted 0.39366)
+   q=1e-03: E S_inf/q = 0.78488, null limit s/q = 0.78500, P(reveal)/q = 0.39250 (predicted 0.39366)
+   q=1e-04: E S_inf/q = 0.78499, null limit s/q = 0.78500, P(reveal)/q = 0.39250 (predicted 0.39366)
+   q=1e-04, grid q/2000: E S_inf/q = 0.78699, s/q = 0.78700, P(reveal)/q = 0.39350
+PASS h(a) = a(1+a)/2: error at q=1e-4 (fine grid) 3.28e-04
+h(a) = a/(1+5a), lambda = 1.00: predicted slope (1-beta)/mu (1+lambda D(0)) = 0.82463
+   q=1e-02: E S_inf/q = 0.81983, null limit s/q = 0.82250, P(reveal)/q = 0.81313 (predicted 0.82463)
+   q=1e-03: E S_inf/q = 0.82223, null limit s/q = 0.82250, P(reveal)/q = 0.82155 (predicted 0.82463)
+   q=1e-04: E S_inf/q = 0.82247, null limit s/q = 0.82250, P(reveal)/q = 0.82240 (predicted 0.82463)
+   q=1e-04, grid q/2000: E S_inf/q = 0.82397, s/q = 0.82400, P(reveal)/q = 0.82390
+PASS h(a) = a/(1+5a): error at q=1e-4 (fine grid) 6.58e-04
+RESULT: PASS

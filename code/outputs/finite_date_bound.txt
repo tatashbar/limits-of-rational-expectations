@@ -1,0 +1,5 @@
+PASS formula (23) equals the simulated expectation in 2940 exact cases
+PASS for gamma<1 the stock never leaves 1 while investment continues
+PASS date-t action maximizer min{B,[(1-l)/(eta(1+pt))]^(1/p)}
+PASS expected action at date t equals a(1-h(a))^t
+RESULT: PASS

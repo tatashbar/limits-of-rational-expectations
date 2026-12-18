@@ -1,0 +1,4 @@
+PASS (a), (b) and the upper bound of (c) on 3000 random pairs of priors (exact)
+PASS (c) the binary example attains min(1, 2e) for e = 0, 1/20, ..., 1
+PASS (d) the point-mass value min(1, e/(1-e)) for e = 0, 1/20, ..., 19/20
+RESULT: PASS

@@ -1,0 +1,7 @@
+PASS Part A: reply bound of (20) checked exactly on 750 random pairs of profiles in 150 random models
+PASS Part B: lower-estimate construction checked on 120 random models (moduli max, lin, steep, bad)
+PASS Part C: construction (21) checked on {'max': 50, 'lin': 51, 'steep': 51} random models (lambda in 0.5, 0.9, 0.99)
+   information: modulus meeting neither shape, least Q equilibrium below y + r in 5 of 48 models
+PASS Part C: r_lambda for lambda = 0.9999 differs from r by 9.83e-05
+PASS Part D: bounds of Theorem 19 checked exactly on 97 substochastic models; ||r|| = 1 on 46 stochastic models
+RESULT: PASS

@@ -1,0 +1,19 @@
+PASS two-sided gap equation: q C1 - inner = N/2 + beta(1-h)Delta
+PASS dR/da = target / (2(1+a^2)^2) (positive factor)
+PASS target vanishes at q = q(A)
+PASS q(0) = 1/2 and q'(0) = 7/8, so A ~ (8/7)(q-1/2)
+PASS q(A) strictly increasing on (0,1)
+  dq/dA = 14*(a**2 + 1)/(4*a**2 - a - 4)**2
+PASS Bellman maximizer equals the root of the stated equation (zero for q <= 1/2)
+PASS one sign change of the derivative on (0,1) for q > 1/2
+  q-1/2 = 1e-2: A = 1.145981e-02, A/(8/7 (q-1/2)) = 1.002734, moments 0.99717835 0.99622875
+  q-1/2 = 1e-3: A = 1.143182e-03, A/(8/7 (q-1/2)) = 1.000284, moments 0.99971464 0.99961943
+  q-1/2 = 1e-4: A = 1.142890e-04, A/(8/7 (q-1/2)) = 1.000029, moments 0.99997143 0.99996191
+  q-1/2 = 1e-5: A = 1.142860e-05, A/(8/7 (q-1/2)) = 1.000003, moments 0.99999704 0.99999619
+PASS long-run moments below one and increasing to one as q -> 1/2
+PASS finite-date formula equals simulation and is at most TA + TA^2 (exact)
+PASS passive test: unconstrained minimizer of N is beta(2q-1); at beta=1/2 it is q-1/2
+PASS E tau^2 = 6 for a geometric time with success probability 1/2
+PASS passive: E min(1,delta tau) <= 2 delta, long-run mean gap <= delta, second-moment gap <= 3 delta^2
+PASS dead-zone test: unique optimum beta q below the threshold, never tests (300 random cases)
+RESULT: PASS

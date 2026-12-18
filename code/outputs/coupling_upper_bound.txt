@@ -1,0 +1,5 @@
+Part A: 56000 exact coupling inequalities, 14509 first-order-sign cases; min slack 0
+PASS Part A: coupling inequality and its consequence (exact)
+Part B: 80 random two-agent economies (1 with several equilibria); forward/reverse/Hausdorff <= ||r|| and every pair <= greatest root in all; smallest slack 1.1479e-41
+PASS Part B: excesses, Hausdorff distance and unrestricted pairs in random economies
+RESULT: PASS

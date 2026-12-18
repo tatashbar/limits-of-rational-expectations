@@ -1,0 +1,13 @@
+PASS coupling bound holds on 3000 random finite problems (largest ratio left side/bound = 1.000000)
+PASS bound attained with c0 = 0, m0 = 1: 9/7 = 9/7
+PASS Delta = V(1) - V(0) = 10^6/3997 under the constant action 0
+PASS Delta = V(1) - V(0) = 10^6/3997 under the constant action 1
+PASS normalized loss 9986003/39970000 > 0.2498
+PASS right side of the bound in the example = 9991/9995 = 0.999600, about 0.9996, above the loss 0.249837
+PASS Pinsker input sqrt(k/2) = 0.022372 at k = 1/999 is at least the one-step distance 0.001
+PASS |u| <= 1 on the grid (range [-0.0001, 1])
+PASS the first model equals the true law at action zero
+PASS the second model has positive Kullback-Leibler divergence from the true law at s = 0 and s = 1 (action zero)
+PASS density ratio of the true law: at most 2 for the first model, at most 4 for the second (each ratio is monotone in s and linear in a, so the endpoints s, a in {0, 1} give the maxima)
+PASS the probabilities of the second model lie in [0.0005, 0.9975]
+RESULT: PASS

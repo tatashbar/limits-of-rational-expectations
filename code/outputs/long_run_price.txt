@@ -1,0 +1,21 @@
+PASS m=1: (1-exp(-lambda))/lambda
+PASS m=2: 2[1-(1+lambda)exp(-lambda)]/lambda^2
+PASS limits at lambda -> 0 are 1 and at infinity 0
+PASS tail-sum formulas for the permanent first and second moments (exact)
+PASS closed form of the second-moment sum
+PASS h = eta a: moments tend to the formula at lambda = eta
+PASS p > 1: moments within 0.005 of 1 at a = 1e-7; p < 1 or l > 0: moments below a/h(a) -> 0
+  oscillating hazard: sup of the mean over (0,b], b = 1e-3, 1e-5, 1e-7: ['0.95162657', '0.95162483', '0.95162545']  value at lambda = 0.1: 0.95162582
+PASS worst moment over shrinking intervals tends to the value at lambda = liminf h(a)/a
+  1 - exp(-1) = 0.632120558829
+PASS central example 1 - exp(-1) rounds to 0.6321
+PASS table after Theorem 23, row 2, equals (1-exp(-eta))/eta at lambda = eta (and 1-exp(-1) at eta=1)
+  h=a: mean stock 0.63396766 (direct sum 0.63396766), expected wait 100.0
+  h=a^2: mean stock 0.99506613 (direct sum 0.99506613), expected wait 10000.0
+  h=sqrt a: mean stock 0.099997344 (direct sum 0.099997344), expected wait 10.0
+PASS investment of 1% of capacity: 0.6340, 0.9951, about 0.1000; waits 100, 10000, 10
+  values at a = 0.1: {'passive_0.25': '0.377475', 'sqrt': '0.309163', 'linear': '0.651322', 'square': '0.956179'}
+  values at a = 1e-5: {'passive_0.25': '4.0e-5', 'sqrt': '0.00316228', 'linear': '0.632122', 'square': '0.999995'}
+PASS Figure 2 limits at small a: h=a near 1-exp(-1), h=a^2 near 1, h=sqrt(a) and h=0.25 near 0
+PASS Figure 2: the h=sqrt(a) and h=0.25 curves cross once on the plotted range
+RESULT: PASS

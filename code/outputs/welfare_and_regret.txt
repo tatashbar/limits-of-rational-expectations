@@ -1,0 +1,9 @@
+PASS (26) first expression equals the simulated weighted loss (120 exact cases)
+PASS (26) second expression equals the simulated regret of keeping the filter off
+PASS max_a a^2(1-a)^t <= (2/(t+2))^2 (t/(t+2))^t on a grid, which tends to zero
+PASS passive experiment: z_Q in [1/2, 1/2+3e^2], regret 0 for c<1/2 and <= 3e^2/2 otherwise
+  active test, A = 1/5: z_Q = 0.94650542
+  active test, A = 1/20: z_Q = 0.98423733
+  active test, A = 1/100: z_Q = 0.99670389
+PASS active experiment: z_Q < 1 at every positive action (supremum (1-c)/2 not attained)
+RESULT: PASS
