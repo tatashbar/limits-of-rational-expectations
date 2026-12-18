@@ -1,0 +1,20 @@
+n=1 e=0.05 s=0.00: max (regret - (13)) = -2.218e-03
+n=1 e=0.05 s=0.15: max (regret - (13)) = -4.750e-02
+n=1 e=0.05 s=0.40: max (regret - (13)) = -1.873e-03
+n=1 e=0.50 s=0.00: max (regret - (13)) = -8.208e-02
+n=1 e=0.50 s=0.15: max (regret - (13)) = -2.326e-01
+n=1 e=0.50 s=0.40: max (regret - (13)) = -1.667e-01
+n=1 e=0.70 s=0.00: max (regret - (13)) = -4.592e-02
+n=1 e=0.70 s=0.15: max (regret - (13)) = -1.808e-01
+n=1 e=0.70 s=0.40: max (regret - (13)) = -2.098e-01
+n=2 e=0.05 s=0.00: max (regret - (13)) = -2.396e-03
+n=2 e=0.05 s=0.15: max (regret - (13)) = -5.809e-02
+n=2 e=0.05 s=0.40: max (regret - (13)) = -1.873e-03
+n=2 e=0.50 s=0.00: max (regret - (13)) = -1.530e-01
+n=2 e=0.50 s=0.15: max (regret - (13)) = -2.988e-01
+n=2 e=0.50 s=0.40: max (regret - (13)) = -1.667e-01
+n=2 e=0.70 s=0.00: max (regret - (13)) = -3.010e-01
+n=2 e=0.70 s=0.15: max (regret - (13)) = -4.236e-01
+n=2 e=0.70 s=0.40: max (regret - (13)) = -2.098e-01
+largest value of regret - (13) found: -1.873e-03
+RESULT: PASS

@@ -1,0 +1,18 @@
+Part A: 8397 exact comparisons, violations 0, largest ratio lhs/rhs 1.0000
+PASS Part A: inequality (3) holds in every exact random and adversarial test
+PASS Step 1 tight at kappa=1, e=1/10: reply difference equals b
+PASS Step 1 tight at kappa=1, e=1/2: reply difference equals b
+PASS Step 1 tight at kappa=1, e=1: reply difference equals b
+PASS Step 1 tight at kappa=2, e=1/10: reply difference equals b
+PASS Step 1 tight at kappa=2, e=1/2: reply difference equals b
+PASS Step 1 tight at kappa=2, e=1: reply difference equals b
+PASS Step 1 tight at kappa=7, e=1/10: reply difference equals b
+PASS Step 1 tight at kappa=7, e=1/2: reply difference equals b
+PASS Step 1 tight at kappa=7, e=1: reply difference equals b
+PASS Part B: Step 3 construction exact in 200 random linear classes (reply = G_b, Q-reply = H, TV = e_i, r least root)
+Part C: 600 games (48 with several equilibria under some law); largest excess/||r|| = 0.1148
+PASS Part C: every equilibrium of either law has a match within r coordinatewise
+PASS Part C: least-to-least and greatest-to-greatest within r on increasing games
+PASS Part C: unrestricted pairs within R (greatest root)
+PASS Part C: games with several equilibria were included
+RESULT: PASS

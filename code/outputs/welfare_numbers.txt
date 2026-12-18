@@ -1,0 +1,49 @@
+gamma=1/2: F(0.01) = 2/101 = 0.01980198
+PASS F(0.01) at gamma=1/2 rounds to 1.98%
+gamma=99/100: F(0.01) = 100/199 = 0.50251256
+PASS F(0.01) at gamma=99/100 rounds to 50.25%
+PASS b = e when kappa = 1
+z = 100/199 s = h(z) = 99/199
+PASS z = 100/199
+PASS s = 99/199
+PASS kappa = 1, e <= 1/2: (10) equals e^2 + t(1 - t)
+(10) at e=0.01, gamma=0.99: 99039601/396010000 = 0.2500936870
+PASS (10) is 'about 0.25009' (0.250090 <= W < 0.250095)
+PASS abstract and introduction 'about 0.2501': W < 0.2501 and 0.2501 - W < 1e-5
+PASS private regret bound e^2 = 0.0001
+PASS no-margin supremum at e=1/100: gamma z >= 1/2 and (10) = 2501/10000
+PASS no-margin value is an upper bound of L(e,s) over s at e=1/100
+PASS no-margin supremum at e=1/4: gamma z >= 1/2 and (10) = 5/16
+PASS no-margin value is an upper bound of L(e,s) over s at e=1/4
+PASS no-margin supremum at e=1/2: gamma z >= 1/2 and (10) = 1/2
+PASS no-margin value is an upper bound of L(e,s) over s at e=1/2
+PASS no-margin supremum at e=3/5: gamma z >= 1/2 and (10) = 3/5
+PASS no-margin value is an upper bound of L(e,s) over s at e=3/5
+PASS no-margin supremum at e=9/10: gamma z >= 1/2 and (10) = 9/10
+PASS no-margin value is an upper bound of L(e,s) over s at e=9/10
+PASS no-margin supremum at e=1: gamma z >= 1/2 and (10) = 1
+PASS no-margin value is an upper bound of L(e,s) over s at e=1
+PASS U* = 1/4 for e <= 1/2
+(13) at e=0.01, gamma=0.99: 2501/10000 = 0.2501
+PASS (13) at e=0.01, gamma=0.99 equals e^2 + 1/4 (since s > 1/4)
+PASS Section 18 geometric D at beta=0, eta=0
+PASS Section 18 geometric D at beta=0, eta=1/7
+PASS Section 18 geometric D at beta=0, eta=1/2
+PASS Section 18 geometric D at beta=0, eta=1
+PASS Section 18 geometric D at beta=1/2, eta=0
+PASS Section 18 geometric D at beta=1/2, eta=1/7
+PASS Section 18 geometric D at beta=1/2, eta=1/2
+PASS Section 18 geometric D at beta=1/2, eta=1
+PASS Section 18 geometric D at beta=9/10, eta=0
+PASS Section 18 geometric D at beta=9/10, eta=1/7
+PASS Section 18 geometric D at beta=9/10, eta=1/2
+PASS Section 18 geometric D at beta=9/10, eta=1
+PASS Section 18 geometric D at beta=99/100, eta=0
+PASS Section 18 geometric D at beta=99/100, eta=1/7
+PASS Section 18 geometric D at beta=99/100, eta=1/2
+PASS Section 18 geometric D at beta=99/100, eta=1
+Section 18 worked example: V(1) - V(0) = 1000000/3997  normalized loss = 9986003/39970000 = 0.24983745308981736
+PASS normalized loss = 9986003/39970000
+PASS normalized loss > 0.2498
+PASS true optimum is a = 1 (marginal value at a=1 positive)
+RESULT: PASS

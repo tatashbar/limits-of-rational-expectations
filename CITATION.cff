@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, and Welfare"
+authors:
+  - family-names: "Atashbar"
+    given-names: "Tohid"
+    orcid: "https://orcid.org/0009-0006-9907-2777"
+version: "1.0"
+date-released: "2026-12-18"
+license: CC-BY-4.0
+repository-code: "https://github.com/tatashbar/limits-of-rational-expectations"
+abstract: "The Limits of Economic Policy - Research Series, Paper II. Paper I: \"The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation\" (https://github.com/tatashbar/limits-of-economic-reform). Paper III: \"The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation\" (https://github.com/tatashbar/limits-of-policy-counterfactuals). How far can small errors in agents' conditional probabilities move the equilibria of an economy in which agents respond to one another? We study statewise bounded target games: each agent, for each of its private types, chooses an action in [0,1] to minimize an expected weighted squared distance to a target in [0,1] that depends on the other agents' actions; stake weights lie in [1/kappa_i, 1]; in every state each target moves by at most a peer-response bound H of the change in the peers' actions; and at every type the subjective conditional probabilities differ from the objective ones by at most e_i in total variation. The least fixed point of an explicit vector recursion gives, in each direction, a bound on the distance between the equilibrium sets under correct and under subjective beliefs that holds for every economy of the class, also with multiple equilibria, and is attained by some economy of the class. With at least two agents, a common cap e, equal stakes and targets that move by at most gamma times the largest change among peers, this worst displacement is e/(1 - gamma + gamma e) for 0 <= gamma < 1: at e = 1% it is 1.98% for gamma = 0.5 and 50.25% for gamma = 0.99, and at gamma = 1 it is one for every positive e. For families of such classes, including networks of growing size, the worst displacement tends to zero with the error if and only if the stake ratios are bounded and the peer-response bounds satisfy a uniform gap condition. We also give rates for linear and nonlinear networks, including the exponents of networks with critical components; exact bounds along adjustment paths; a threshold for the feedback between actions and reported data under a specified adaptive learning rule; an exact bound under endogenous Bayesian tests; and exact worst-case bounds on welfare and on the regret of keeping a policy chosen under correct beliefs. With equal stakes, e = 1% and gamma = 0.99, the worst-case loss of average welfare approaches about 0.2501 on a unit scale as the network grows (a supremum over network size), while each agent's regret at fixed peer actions is at most 0.0001. All bounds are worst cases over a class; a given economy can be much less sensitive, and the question for unrestricted models of rational expectations remains open. Not yet peer reviewed."
+keywords:
+  - "belief misspecification"
+  - "rational expectations"
+  - "total variation"
+  - "equilibrium robustness"
+  - "network games"
+  - "learning"
+  - "welfare bounds"

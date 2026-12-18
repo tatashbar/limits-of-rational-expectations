@@ -1,0 +1,15 @@
+linear gamma=0.5: e=0.001: closed 0.001998 iteration 0.001998
+linear gamma=0.99: e=0.001: closed 0.090992 iteration 0.090992
+nonlinear s-s^2/2: e=0.001: closed 0.043754 iteration 0.043754
+linear gamma=0.5: e=0.01: closed 0.019802 iteration 0.019802
+linear gamma=0.99: e=0.01: closed 0.502513 iteration 0.502513
+nonlinear s-s^2/2: e=0.01: closed 0.132391 iteration 0.132391
+linear gamma=0.5: e=0.03: closed 0.058252 iteration 0.058252
+linear gamma=0.99: e=0.03: closed 0.755668 iteration 0.755668
+nonlinear s-s^2/2: e=0.03: closed 0.219696 iteration 0.219696
+linear gamma=0.5: e=0.05: closed 0.095238 iteration 0.095238
+linear gamma=0.99: e=0.05: closed 0.840336 iteration 0.840336
+nonlinear s-s^2/2: e=0.05: closed 0.276053 iteration 0.276053
+at e = 1%: gamma=0.5 1.9802%, gamma=0.99 50.2513%, nonlinear 13.2391%
+wrote paper\worst_case_displacement.pdf
+RESULT: PASS

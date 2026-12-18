@@ -1,0 +1,5 @@
+binary cases: 50625, (case, s) checks: 759375, violations: 0
+largest Delta / L(e, s) over the grid: 1
+(e, s) pairs with L > 0 attained on the grid: 224 of 224
+construction attains L(e, s) at all 225 grid pairs: True
+RESULT: PASS

@@ -1,0 +1,8 @@
+cases: 6084
+(a) piecewise formula mismatches: 0
+(b) interior q above the larger endpoint: 0
+(c) follower construction failures (admissibility or value): 0
+(d) monotonicity failures in the error: 0
+symbolic: equal value at q = 2d: True ; equal derivative: True
+symbolic: second derivatives 2(1-C)d^2/q^3 and 2d^2/q^3 (>= 0 since C <= 1): True
+RESULT: PASS

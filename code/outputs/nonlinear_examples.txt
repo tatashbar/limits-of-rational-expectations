@@ -1,0 +1,16 @@
+[1] power: identity, bound z <= (kappa e/c)^(1/p), and limit (kappa/c)^(1/p) confirmed
+[2] exp(-1/s)/s^2 is maximal at s = 0.5 with value 4 exp(-2) = 0.54134113 < 1
+    kappa=1.0: z*log(1/e) at e=1e-10,1e-50,1e-200,1e-1000: 0.998079, 0.999924, 0.999995, 1.0
+    kappa=5.0: z*log(1/e) at e=1e-10,1e-50,1e-200,1e-1000: 1.07276, 1.0141, 1.0035, 1.0007
+[3] fixed points of h on [0,1]: ['0', '8/25', '8/15', '16/25'] (= [0.0, 0.32, 0.5333333333333333, 0.64])
+    e=1e-01: least root 0.7054545455
+    e=1e-02: least root 0.3334653465
+    e=1e-04: least root 0.3201359864
+    e=1e-08: least root 0.3200000136
+    least root decreases to 0.32 = 8/25 as e -> 0 (note: a middle fixed point 8/15 also exists)
+[4] directed cycle: r = 1 solves the fixed-point system; uniqueness since it is a
+    nonsingular linear system (one b_k > 0 breaks the cycle)
+[4b] star (kappa = 1): mean effects e[1+(n-1)gamma]/n and e/n exact
+[5] marginal effects lambda^T (I-A)^{-1} diag(kappa) confirmed by finite differences
+[6] Var(m^T Z) = (1-theta) sum m_i^2 + theta (sum m_i)^2 exact on 200 cases
+RESULT: PASS

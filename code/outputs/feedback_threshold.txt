@@ -1,0 +1,11 @@
+[1] extremal learning economy reproduces recursion (6) exactly (50 instances, 12 dates)
+[2] Theorem 6: 47 subcritical cases vanish, 77 supercritical cases converge to one positive root of (7) from three seeds
+[3] gamma=3/4, eta=1/2, a=1/2, one mistaken agent (delta=1e-6): limit r=[0.66666667 0.66666667], m=[0.33333333 0.33333333]
+    at fixed dates (5, 50) with delta = 1e-12 the action error stays below 1e-6
+    eta = 1/4 (rho = 1): after 2e5 steps r = [3.99943718e-05 3.99943718e-05]
+    a = 1, C = I/2 orbit: [(('0', '2/3'), ('1/3', '0')), (('2/3', '0'), ('0', '1/3')), (('0', '2/3'), ('1/3', '0')), (('2/3', '0'), ('0', '1/3'))]
+[4] rho<1: relative errors at t = 1e-3, 1e-5, 1e-7: 2.42e-03, 2.43e-05, 2.43e-07
+[4] rho=1: relative errors at t = 1e-3, 1e-5, 1e-7: 2.97e-02, 3.05e-03, 3.06e-04
+[4] rho>1: relative errors at t = 1e-3, 1e-5, 1e-7: 6.10e-04, 6.11e-06, 6.11e-08
+    two-component recursion from zero converges to the least root of r = b + (1-b) f(r)
+RESULT: PASS

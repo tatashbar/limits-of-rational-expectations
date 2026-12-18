@@ -1,0 +1,4 @@
+(A) Section 15 networks checked: 360
+(B) Theorem 11 policy pairs checked: 72
+(C) Section 17 common-bound examples checked: 60
+RESULT: PASS

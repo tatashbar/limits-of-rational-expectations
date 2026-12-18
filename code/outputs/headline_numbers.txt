@@ -1,0 +1,28 @@
+PASS least root of z = e+(1-e)g z equals e/(1-g+g e)
+PASS iteration from 0 increases to F geometrically (exact identity) at e=1/100, g=1/2
+PASS iteration from 0 increases to F geometrically (exact identity) at e=1/100, g=99/100
+PASS iteration from 0 increases to F geometrically (exact identity) at e=1/3, g=9/10
+F(1%, 0.5)  = 2/101 = 0.019801980198019802
+F(1%, 0.99) = 100/199 = 0.5025125628140703
+PASS 1.98% at gamma=0.5
+PASS 50.25% at gamma=0.99
+PASS gamma=1: F(e)=1 for e in (0,1]
+PASS gamma=1: z = e + (1-e) z has the single solution z=1 for e>0
+PASS n=1 (no peers) gives e, which differs from F(e) for gamma>0 (why 'at least two agents' is needed)
+Figure: e=0.01: gamma=0.5 0.0198, gamma=0.99 0.5025, nonlinear 0.1324
+PASS nonlinear root at e=0.01 is the least fixed point and in (0,1)
+Figure: e=0.05: gamma=0.5 0.0952, gamma=0.99 0.8403, nonlinear 0.2761
+PASS nonlinear root at e=0.05 is the least fixed point and in (0,1)
+PASS closed forms round to 84.0%, 27.6%, 9.5% at e = 5% and 13.2% at e = 1% (to 0.5 points)
+z = 100/199  s = gamma z = 99/199  welfare bound e^2 + t(1-t) = 99039601/396010000 = 0.25009368702810536
+PASS welfare supremum is about 0.25009 (Section 15) and rounds to 0.2501 (abstract)
+PASS private regret bound e^2 = 0.0001
+PASS gamma=1, prob e>0: unique equilibrium (1,1)
+PASS gamma<1, prob e: unique equilibrium with both coordinates e/(1-g+g e)
+PASS inverse Jacobian row sum is 1/(1-g); equals 2 at g=1/2
+PASS gamma_k = 1-e_k: displacement 1/(2-e_k), row sum 1/e_k
+PASS limits: 0 at gamma=1/2 and 1/2 at gamma_k=1-e_k
+PASS interior version: same two limits (0 and 1/2)
+PASS objective inverse row sum at prob e_k^2 is 1/[1-g(1-e_k^2)]
+PASS interior: probabilities in (0,1) for 0<e_k<=1/2
+RESULT: PASS

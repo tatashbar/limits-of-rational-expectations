@@ -1,0 +1,4 @@
+(1) Theorem 8 random tests: 40000, violations: 0, largest ratio Delta/L: 1.000000
+(2) weighted Section 15 bound tests: 40000, violations: 0, largest ratio: 1.000000
+(3) Theorem 11 tests: 30000 instances, 20210 with A a baseline optimum, violations: 0, largest regret/(13): 1.000000
+RESULT: PASS

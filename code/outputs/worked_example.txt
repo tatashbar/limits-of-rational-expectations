@@ -1,0 +1,12 @@
+PASS V(1) - V(0) = 1/(1 - 0.997 beta) = 10^6/3997
+PASS true optimum at a = 1: derivative of 0.001 beta (V(1)-V(0)) a - 0.0001 a^2 at a = 1 is positive
+PASS one-step total variation at most 1/1000 for every a in [0,1]
+PASS V(1) - V(0) is the same under a = 1 and a = 0
+PASS the loss is the same at s = 0, s = 1 and a generic s
+normalized loss (1 - beta) x gap = 9986003/39970000 = 0.24983745308981736
+PASS normalized loss = 9986003/39970000
+PASS normalized loss = 0.001 beta (V(1)-V(0)) - 0.0001
+PASS normalized loss > 0.2498
+D at eta = 1/1000, beta = 999/1000: 999/1999 = 0.49974987493746875
+PASS D = 999/1999
+RESULT: PASS

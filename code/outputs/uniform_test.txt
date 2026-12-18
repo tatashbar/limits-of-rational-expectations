@@ -1,0 +1,30 @@
+PASS Part A: G_b(z) - H(z) = b(1 - H(z)) in [0, b] and b <= kappa e (exact, so r - H(r) in [0, kappa e])
+  critical h(s)=s-s^2/2, n=2: a=0.2, t=0.00391, m=0.00352, s=9.54e-07, smallest sampled gap 0.02 >= m/2=0.00176
+  critical h(s)=s-s^2/2, n=2: a=0.5, t=0.0312, m=0.0234, s=6.1e-05, smallest sampled gap 0.125 >= m/2=0.0117
+  critical h(s)=s-s^2/2, n=2: a=1.0, t=0.125, m=0.0625, s=0.000488, smallest sampled gap 0.5 >= m/2=0.0312
+  critical h(s)=s-s^2/2, n=3: a=0.2, t=0.00391, m=0.00352, s=9.54e-07, smallest sampled gap 0.02 >= m/2=0.00176
+  critical h(s)=s-s^2/2, n=3: a=0.5, t=0.0312, m=0.0234, s=6.1e-05, smallest sampled gap 0.125 >= m/2=0.0117
+  critical h(s)=s-s^2/2, n=3: a=1.0, t=0.125, m=0.0625, s=0.000488, smallest sampled gap 0.5 >= m/2=0.0312
+  critical h(s)=s-s^2/2, n=5: a=0.2, t=0.00391, m=0.00352, s=9.54e-07, smallest sampled gap 0.02 >= m/2=0.00176
+  critical h(s)=s-s^2/2, n=5: a=0.5, t=0.0312, m=0.0234, s=6.1e-05, smallest sampled gap 0.125 >= m/2=0.0117
+  critical h(s)=s-s^2/2, n=5: a=1.0, t=0.125, m=0.0625, s=0.000488, smallest sampled gap 0.5 >= m/2=0.0312
+  clipped linear, n=6: a=0.3, t=0.0156, m=0.0133, s=0.000977, smallest sampled gap 0.1076 >= m/2=0.00664
+  clipped linear, n=6: a=0.8, t=0.0625, m=0.0375, s=0.00195, smallest sampled gap 0.2782 >= m/2=0.0187
+  clipped linear, n=3: a=0.3, t=0.0312, m=0.0266, s=0.00195, smallest sampled gap 0.1134 >= m/2=0.0133
+  clipped linear, n=3: a=0.8, t=0.0625, m=0.0375, s=0.00391, smallest sampled gap 0.2252 >= m/2=0.0187
+  clipped linear, n=6: a=0.3, t=0.0312, m=0.0266, s=0.00195, smallest sampled gap 0.154 >= m/2=0.0133
+  clipped linear, n=6: a=0.8, t=0.0625, m=0.0375, s=0.00391, smallest sampled gap 0.3343 >= m/2=0.0187
+  clipped linear, n=3: a=0.3, t=0.0312, m=0.0266, s=0.00391, smallest sampled gap 0.1366 >= m/2=0.0133
+  clipped linear, n=3: a=0.8, t=0.125, m=0.075, s=0.00781, smallest sampled gap 0.3121 >= m/2=0.0375
+PASS Part B: every inequality of the splitting argument holds; sampled gap > m/2
+PASS Part C(i): gamma<=0.9 family: gap >= 0.1 a in every dimension and frontier -> 0
+  chain: e=1/10, n=10, last node 0.6513 (1-exp(-1)=0.6321), ramp gap a/n=0.0500
+  chain: e=1/37, n=37, last node 0.6371 (1-exp(-1)=0.6321), ramp gap a/n=0.0135
+PASS Part C(ii): chain family has no uniform gap and no uniform robustness (consistent with Theorem 2)
+  h=0.9s+0.4dist(s,0.4Z): e=0.01, least root 0.333465
+  h=0.9s+0.4dist(s,0.4Z): e=0.001, least root 0.321359
+  h=0.9s+0.4dist(s,0.4Z): e=0.0001, least root 0.320136
+  h=0.9s+0.4dist(s,0.4Z): e=1e-05, least root 0.320014
+PASS Part D: least root tends to the nonzero fixed point 0.32, not to zero
+PASS Part D: 0.32 is a fixed point of h and h(s) >= s on [0, 0.32]
+RESULT: PASS

@@ -1,0 +1,5 @@
+[1] pathwise coupling x_t <= R_t, m_t <= M_t holds in 8832 exact comparisons
+[2] the zero-bit/one-bit construction with prior delta attains (8) pathwise
+[3] no-test path: ['0', '1/8', '11/32', '93/128', '1', '1']
+    probability of permanent nonrevelation = 85527/524288
+RESULT: PASS

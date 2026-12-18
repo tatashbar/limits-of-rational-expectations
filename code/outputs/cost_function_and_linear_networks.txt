@@ -1,0 +1,8 @@
+[1] cost-function equivalence checked on 21029 exact cases; boundary equality exact
+[2] clipped linear: bound and limit hold on 300 random networks; unclipped formula matches iteration to 2.1e-14
+[2b] (I - beta W)^{-1} kappa 1 = kappa/(1-beta) 1 confirmed
+[3] chain r_i = 1 - (1-e)^i exact for i <= 12 and three rational e
+    e=1e-03: last node 0.632305 (1-exp(-1) =0.632121), mean 0.368328 (exp(-1) = 0.367879)
+    e=1e-05: last node 0.632122 (1-exp(-1) =0.632121), mean 0.367884 (exp(-1) = 0.367879)
+    e=1e-07: last node 0.632121 (1-exp(-1) =0.632121), mean 0.367879 (exp(-1) = 0.367879)
+RESULT: PASS

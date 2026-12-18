@@ -1,0 +1,707 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, and Welfare},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\newcommand{\prog}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\clip}{\mathrm{clip}}
+\newcommand{\dist}{\mathrm{dist}}
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\title{{\normalsize The Limits of Economic Policy --- Research Series, Paper II}\\[1.2ex] The Limits of Rational Expectations\\[0.6ex] \large Belief Misspecification, Equilibrium Robustness, and Welfare}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 18 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/limits-of-rational-expectations}.}}
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent How far can small errors in agents' conditional probabilities move the equilibria of an economy in which agents respond to one another? We study statewise bounded target games: each agent, for each of its private types, chooses an action in $[0,1]$ to minimize an expected weighted squared distance to a target in $[0,1]$ that depends on the other agents' actions; stake weights lie in $[1/\kappa_i,1]$; in every state each target moves by at most a peer-response bound $H$ of the change in the peers' actions; and at every type the subjective conditional probabilities differ from the objective ones by at most $e_i$ in total variation. The least fixed point of an explicit vector recursion gives, in each direction, a bound on the distance between the equilibrium sets under correct and under subjective beliefs that holds for every economy of the class, also with multiple equilibria, and is attained by some economy of the class. With at least two agents, a common cap $e$, equal stakes and targets that move by at most $\gamma$ times the largest change among peers, this worst displacement is $e/(1-\gamma+\gamma e)$ for $0\le\gamma<1$: at $e=1\%$ it is $1.98\%$ for $\gamma=0.5$ and $50.25\%$ for $\gamma=0.99$, and at $\gamma=1$ it is one for every positive $e$. For families of such classes, including networks of growing size, the worst displacement tends to zero with the error if and only if the stake ratios are bounded and the peer-response bounds satisfy a uniform gap condition. We also give rates for linear and nonlinear networks, including the exponents of networks with critical components; exact bounds along adjustment paths; a threshold for the feedback between actions and reported data under a specified adaptive learning rule; an exact bound under endogenous Bayesian tests; and exact worst-case bounds on welfare and on the regret of keeping a policy chosen under correct beliefs. With equal stakes, $e=1\%$ and $\gamma=0.99$, the worst-case loss of average welfare approaches about $0.2501$ on a unit scale as the network grows (a supremum over network size), while each agent's regret at fixed peer actions is at most $0.0001$. All bounds are worst cases over a class; a given economy can be much less sensitive, and the question for unrestricted models of rational expectations remains open. This is Paper II of the series ``The Limits of Economic Policy''; Paper I is ``The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation'' and Paper III is ``The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation''. The paper has not yet been peer reviewed.
+\end{abstract}
+
+\noindent\textbf{JEL:} C72, D83, D84, D85. \quad \textbf{Keywords:} belief misspecification, rational expectations, total variation, equilibrium robustness, network games, learning, welfare bounds
+
+\section{Introduction}\label{sec:intro}
+
+How far can small belief errors move an economy? The answer depends on how strongly agents react to each other. Suppose each agent's ideal action changes by at most $\gamma$ times the largest change among peers, and the agent's conditional probabilities are wrong by at most $e$ in total variation. With at least two agents, equally weighted squared losses and $0\le\gamma<1$, the largest possible distance from an equilibrium under the subjective beliefs to the nearest equilibrium under the correct beliefs (and in the other direction), taken over all such economies and measured on a unit scale, is exactly
+\[
+F(e)=\frac{e}{1-\gamma+\gamma e}
+\]
+(Corollary~\ref{cor:row}). For $e=1\%$, it is $1.98\%$ at $\gamma=0.5$ and $50.25\%$ at $\gamma=0.99$. At $\gamma=1$ the worst displacement is one for every positive $e$. These are attainable upper limits over a class. A particular economy can be much less sensitive. Figure~\ref{fig:displacement} shows these worst-case displacements together with a critical nonlinear example.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{worst_case_displacement.pdf}
+\caption{Exact worst-case displacements with a common error $e$ and equal stakes ($\kappa=1$), computed from the closed forms. Linear curves: $H_i(v)=\gamma\max_{j\ne i}v_j$. Nonlinear curve: $H_i(v)=h(\max_{j\ne i}v_j)$ with the critical peer response $h(s)=s-s^2/2$ (critical means $h'(0)=1$).}\label{fig:displacement}
+\end{figure}
+
+A vector recursion gives, in each direction, a bound on the distance between the equilibrium sets under correct and under subjective beliefs that holds for every economy of the class, also with multiple equilibria, and is attained by some economy of the class; every equilibrium has a counterpart within that distance (Theorem~\ref{thm:exact}). For families of such classes, including networks of growing size, the worst displacement tends to zero with the error if and only if the stake ratios are bounded and the peer-response bounds satisfy a uniform gap condition (Theorem~\ref{thm:uniform}). With equal stakes, at $1\%$ error and $\gamma=0.99$, the worst-case loss of average welfare approaches about $0.2501$ on a unit scale as the network grows (a supremum over network size; Theorem~\ref{thm:aggregate}), while each agent's regret at fixed peer actions is at most $0.0001$.
+
+The results hold for the classes defined in Sections~\ref{sec:model} and~\ref{sec:frontier}; the question for unrestricted models of rational expectations remains open. Section~\ref{sec:earlier} relates the results to earlier work. Closeness of conditional beliefs type by type appears qualitatively in the characterization of strategically close priors by Kajii and Morris (1998); the tools of the proofs (maximal coupling, comparison with the least fixed point of a monotone map, Brouwer's theorem on an invariant box) are standard, and the sufficiency half of the uniform test follows from the uniform small-gain theorem of Mironchenko, Kawan and Gl\"uck (2021). What this text adds is an attained worst-case frontier for whole equilibrium sets under a per-type total-variation cap, the necessity half of the uniform test across dimensions, rates at critical network components, exact bounds along adjustment and learning paths, and exact worst-case welfare and regret bounds.
+
+Section~\ref{sec:model} sets out the model and Section~\ref{sec:frontier} the class and Theorem~\ref{thm:exact}, proved in Section~\ref{sec:proof}; Section~\ref{sec:uniform} gives the uniform test. Section~\ref{sec:fixed} treats a fixed economy and moving sequences. Sections~\ref{sec:rates}--\ref{sec:critical} give rates and heterogeneous effects. Sections~\ref{sec:paths}--\ref{sec:bayes} cover dynamics. Sections~\ref{sec:welfare}--\ref{sec:transition} cover welfare and policy. Section~\ref{sec:earlier} compares the results with earlier work, and Section~\ref{sec:open} lists what is proved and what remains open.
+
+\section{What an agent knows and chooses}\label{sec:model}
+
+Let $E=(N,X,A,U,P,I,T)$. There are $n$ agents, each with a finite set of private types $I_i$. The finite state records a type profile and any additional uncertainty. The common objective law $P$ supplies conditionals $P_{it}$ for each agent $i$ and type $t$. Subjective conditionals $Q_{it}$ need not come from a common prior. A strategy profile $x\in X=\prod_i[0,1]^{I_i}$ specifies one action in $A_i=[0,1]$ per type. Only opponents' realized actions enter an agent's target $g_{it}(x,\omega)\in[0,1]$. Write
+\[
+d_i(x,y)=\max_{t\in I_i}|x_{it}-y_{it}|,\qquad d_X(x,y)=\|d(x,y)\|.
+\]
+Use any absolute, coordinatewise monotone norm with $\|\one\|=1$. The default is the maximum norm. A weighted mean uses positive weights summing to one. Allowing zero weights gives an observable or pseudometric.
+
+\subsection*{Preferences, optimization and equilibrium}
+
+At a state compatible with type $t$ the payoff from $a$ is
+\[
+U_{it}(a,x,\omega)=-w_{it}(\omega)\bigl(a-g_{it}(x,\omega)\bigr)^2,\qquad 1/\kappa_i\le w_{it}(\omega)\le1,\quad 1\le\kappa_i<\infty.
+\]
+We call $w_{it}$ the stake weight and $\kappa_i$ the stake ratio of agent $i$. Thus $-1\le U\le0$. The weights are identical under both laws and independent of actions. Squaring out the loss gives the unique optimal action under a conditional law $R_{it}$,
+\[
+B_{R,it}(x)=\frac{\E_{R_{it}}[w_{it}g_{it}(x,\omega)]}{\E_{R_{it}}w_{it}}.\qquad X(R)=\{x\in X:x=B_R(x)\}.
+\]
+The static transition $T$ is simultaneous best response. Later we interpret it as adjustment by successive cohorts. A correct equilibrium is a Bayesian equilibrium under the true conditionals. Different signals can rationally produce different beliefs. Subjective equilibrium uses the same strategy consistency given each state, with subjective probabilities of those states.
+
+\subsection*{The error budget}
+
+Impose $\TV(Q_{it},P_{it})=\frac12\sum_\omega|Q_{it}(\omega)-P_{it}(\omega)|\le e_i\in[0,1]$ for every type. Both laws are supported on states compatible with that type. At null types specify a reference conditional as a primitive, or remove them before defining $X$. The reported result uses specified versions. A subjective law can give positive mass to an objectively null state. All rare types face the same cap. In dynamics use specified conditional kernels at every relevant public history and contemplated action. Section~\ref{sec:bayes} treats a separate on-path learning restriction.
+
+An ex ante average cannot replace this cap for the maximum metric. A type of probability $\eta$ with a binary target can change its best response from zero to one at average cost $\eta$. For fixed type masses bounded below by $p_*>0$, an average budget $\eta$ implies a cap $\min(1,\eta/p_*)$.
+
+\section{Restrictions and the exact frontier}\label{sec:frontier}
+
+Fix the vector $\kappa$ and a continuous coordinatewise nondecreasing map $H:[0,1]^n\to[0,1]^n$, the peer-response bound. Require $H(0)=0$, each $H_i$ to ignore coordinate $i$, and $H(u+v)\le H(u)+H(v)$ whenever $u+v$ is in the cube. The class consists of \emph{all} the games in Section~\ref{sec:model} satisfying, in each state,
+\begin{equation}\label{eq:modulus}
+|g_{it}(x,\omega)-g_{it}(y,\omega)|\le H_i(d(x,y)).
+\end{equation}
+It includes substitutes, complements and nonmonotone targets. Examples include $\min\{1,(Ad)_i\}$ for a nonnegative matrix with zero diagonal, and increasing concave transformations, vanishing at zero and with values in $[0,1]$, of nonnegative linear peer aggregates. We allow any finite state and signal spaces, including a single type. For every admissible law, $B_R$ is continuous and maps the compact convex cube into itself. Brouwer gives a nonempty compact equilibrium set.
+
+\subsection*{The quantity to bound}
+
+Define $\Delta(S,T)=\sup_{x\in S}\inf_{y\in T}d_X(x,y)$. Write $D^E(e)$ for the supremum of $\Delta(X(Q),X(P))$ over admissible $Q$, and $F(e)$ its supremum over the class. The reverse excess interchanges the sets. Hausdorff distance takes the larger excess. For vectors, products, inequalities and scalar transformations are coordinatewise unless marked as matrix products.
+
+\begin{theorem}[Exact error bound]\label{thm:exact}
+Set
+\begin{equation}\label{eq:root}
+b_i=b_i(e_i)=\frac{\kappa_ie_i}{1-e_i+\kappa_ie_i},\qquad G_b(z)=b+(\one-b)H(z),\qquad r=\lim_{m\to\infty}G_b^m(0).
+\end{equation}
+The limit is the least fixed point of $G_b$. Every equilibrium under either law has a match under the other with $d_i\le r_i$ simultaneously. The exact class supremum of each excess and of Hausdorff distance is $\|r\|$. Each is attained. The result holds for an arbitrary vector $e$, including zeros and ones.
+\end{theorem}
+
+\paragraph{Why the factor $1-b_i$ matters.} Only the mass the laws have in common can transmit changes in peers' actions on top of the direct effect of disagreement. Adding the two effects without this factor can make a bound too large.
+
+\subsection*{The shape restriction entails no loss}
+
+Start instead with continuous increasing upper bounds $h_i$ in $[0,1]$ vanishing at zero and ignoring own action. Replace each by
+\[
+H_i(d)=\inf\Bigl\{\sum_{k=1}^m h_i(v^k):v^k\ge0,\ \sum_k v^k=d,\ m<\infty\Bigr\}.
+\]
+Move along the segment in each coordinate in the proportions $v^k_j/d_j$ (skip zero coordinates). This proves \eqref{eq:modulus} for every decomposition. Trimming pieces gives monotonicity and concatenating gives subadditivity. The difference bound $|H_i(u)-H_i(v)|\le H_i(|u-v|)\le h_i(|u-v|)$ gives continuity. Thus the class is unchanged.
+
+\section{Proof and the role of selection}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+\textbf{Step 1. How probabilities enter the response.} Fix an agent $i$ and a type $t$, write $P,Q$ for the two conditional laws and $d_0=\TV(P,Q)\le e_i$. Let $C=\min(P,Q)$ (pointwise), so $C(\Omega)=1-d_0$, and $c=\int w\,dC\ge(1-d_0)/\kappa_i$. Since $w\le1$, $\E_Pw=c+\rho_P$ and $\E_Qw=c+\rho_Q$ with $\rho_P,\rho_Q\le d_0$. Hence both normalized laws $wP/\E_Pw$ and $wQ/\E_Qw$ dominate the measure $wC/(c+d_0)$, whose mass is
+\[
+\frac{c}{c+d_0}\ \ge\ \frac{1-d_0}{1-d_0+\kappa_id_0}\ =\ 1-b_i(d_0)\ \ge\ 1-b_i(e_i),
+\]
+because $b_i$ is increasing. Couple the two normalized laws so that they draw the same state on this common part (mass $\mu\ge1-b_i$) and arbitrarily elsewhere. On the common part \eqref{eq:modulus} bounds the target difference by $H_i(d(x,y))$; elsewhere it is at most one. Thus $|B_{P,it}(x)-B_{Q,it}(y)|\le\mu H_i(d(x,y))+(1-\mu)\le b_i+(1-b_i)H_i(d(x,y))$, and taking the maximum over $t$ gives
+\begin{equation}\label{eq:onestep}
+d(B_P(x),B_Q(y))\le G_b(d(x,y)).
+\end{equation}
+The endpoints follow directly, including disjoint support. For a single law the same argument gives $H$ alone.
+
+\smallskip\noindent\textbf{Step 2. Match every equilibrium.} Iteration in \eqref{eq:root} increases and is bounded by $\one$. Continuity gives a fixed point and induction places it below every $v$ with $G_b(v)\le v$. Given $x=B_Q(x)$, the nonempty compact convex box $\{y:d_i(x,y)\le r_i\ \forall i\}$ inside $X$ is invariant under $B_P$ by \eqref{eq:onestep}. Brouwer on that box supplies a match. Interchanging $P,Q$ proves the other direction. The true replies need not be increasing. This argument is why the \emph{least} root is appropriate even in a game with many equilibria.
+
+\smallskip\noindent\textbf{Step 3. Construct the worst economy.} Use one type per agent and one binary state bit per agent. On bit zero take $(g_i,w_i)=(H_i(x),1/\kappa_i)$, and on bit one take $(1,1)$. These targets satisfy \eqref{eq:modulus} since $u\le v+(u-v)^+$ and subadditivity bounds each signed difference. Under independent bits with probabilities $e_i$ the objective reply is $G_b$. Let agent $i$ set just its own bit probability to zero. Its TV cost is $e_i$ and subjective replies equal $H$. Zero is a subjective equilibrium, and every objective equilibrium is at least $r$, including $r$ itself as a possible match. For reverse excess start with the objective all-zero law and let each agent instead raise its own probability to $e_i$. This proves all assertions.
+\end{proof}
+
+\subsection*{Selected predictions}
+
+With increasing replies, iteration from the bottom and top gives least and greatest equilibria. A match to the least $P$ equilibrium implies the least $Q$ equilibrium is no higher than that $P$ equilibrium plus $r$. Reverse the roles to get the absolute bound. The same proof works at the top. Step~3 attains the least-to-least bound, and replacing $g(x)$ by $\one-g(\one-x)$ attains the greatest-to-greatest bound.
+
+For unrestricted pairs the exact bound is instead $\|R\|$ with $R=\lim_mG_b^m(\one)$. Every pair has $d\le G_b(d)$, hence $d\le R$. Compare zero with $R$ in Step~3. At zero error this can measure disagreement between two correct equilibria. It is not evidence of sensitivity of a fixed selection rule.
+
+\section{When small errors stay small}\label{sec:uniform}
+
+Consider any family of the full classes $(H,\kappa)$ above, with possibly unbounded finite $n$. Use a common raw cap $e$ and the maximum metric. Write $F_{\mathrm{fam}}$ for the supremum across that family. Define the primitive gap
+\[
+M(a)=\inf_{H,\,v\in[0,1]^n:\ \|v\|_\infty\ge a}\ \max_i\{v_i-H_i(v)\},
+\]
+where the infimum runs over the peer-response bounds $H$ of the family (of any dimension $n$); the stake ratios $\kappa$ do not enter it.
+
+\begin{theorem}[Uniform test]\label{thm:uniform}
+$F_{\mathrm{fam}}(e)\to0$ as $e\downarrow0$ if and only if $\sup_{(H,\kappa),i}\kappa_i<\infty$ and $M(a)>0$ for every $0<a\le1$. This is true for either excess, Hausdorff distance, and either extremal selection on the increasing subclass. For a single $H$, the gap condition is equivalent to zero being its only fixed point.
+\end{theorem}
+
+\begin{proof}
+At a least root $0\le r-H(r)\le b\le e\kappa$. Positive gaps therefore suffice. Unbounded $\kappa$ gives $\sup\|r\|_\infty=1$ at every $e>0$ since $r\ge b$. For necessity of the gaps, a common effective cap $t$ has no larger effect than the common raw cap $t$. Denote its least root by $r_H(t)$.
+
+Fix $a>0$. Choose $t>0$ so that $u=r_H(t)$ has maximum norm below $a/2$ for every class. Then $H(u)\le u-m\one$ for $m=t(1-a/2)>0$. Choose $s>0$ so that $w=r_H(s)$ has maximum norm below $m/2$ uniformly. We have $w\ge s\one$ and $H(w)\le w$.
+
+For $\|v\|_\infty\ge a$, let $k$ be the ceiling of $\max_i(v_i-u_i)^+/w_i$, with $j$ a maximizing index. Then $k\ge1$ and $u_j+kw_j<v_j+w_j$. Split $v$ into $v\wedge u$ and $k$ copies of $(v-u)^+/k$. Each copy is at most $w$, with all partial sums in the cube. Thus
+\[
+H_j(v)\le H_j(u)+kH_j(w)\le u_j-m+kw_j<v_j-m/2.
+\]
+This proves a common positive gap without a dimension factor. For fixed $H$, compactness gives the test by observing that a nonzero $v\le H(v)$ iterates upward to a nonzero fixed point.
+
+When the test holds, any two equilibria of one law have $d\le H(d)$, hence coincide. The same argument applies to $G_b$ because differences are bounded by $H$. All selection conventions then agree. If the test fails, monotonicity gives a positive limiting supremum $L$ as $e\downarrow0$. At $e_k=1/k$, select a class giving at least $L/2$ and apply Section~\ref{sec:proof}. This constructs the required failure sequence. A fixed class with a nonzero fixed point of $H$ needs only the fixed all-zero economy for the reverse failure.
+\end{proof}
+
+Necessity relies on the class containing the attaining economies. An individual game can obey a loose bound $H$ and still be well conditioned. For changing population weights, Section~\ref{sec:rates} gives an equivalent reformulation of uniform robustness. The sufficiency half of Theorem~\ref{thm:uniform} is also a consequence of the uniform small-gain theorem of Mironchenko, Kawan and Gl\"uck (2021, Proposition~7.1), and for a single $H$ the condition that no nonzero $v$ satisfies $v\le H(v)$ is a small-gain condition of the type used by Dashkovskiy, R\"uffer and Wirth (2007); the necessity half rests on the attaining economies of Section~\ref{sec:proof}.
+
+\section{A fixed economy and a moving sequence}\label{sec:fixed}
+
+\subsection*{What holds at a fixed objective model}
+
+In every fixed game above, $D^E(e)\to0$ as $\|e\|_\infty\to0$. Otherwise compactness gives a subsequence of perturbed equilibria converging to a point a positive distance from $X(P)$. By \eqref{eq:onestep} at identical profiles their objective fixed-point residuals vanish. Continuity puts the limit in $X(P)$, a contradiction. The argument works for continuous welfare images as well.
+
+There is an exact fixed-economy characterization. At a proposed profile $x$, minimize and maximize each $B_{Q,it}(x)$ over its conditional TV ball. The image is a compact interval by continuity and connectedness. Testing whether $x_{it}$ lies in it amounts to two linear programs on the sign of $\E_Qw(g_i(x)-x_{it})$. Since the conditional choices are independent, all tests passing is equivalent to implementability. Maximizing distance to $X(P)$ over those profiles gives $D^E(e)$, with attainment by compactness of the graph; this outer maximization is a nonconvex global problem. This procedure cannot interchange the inner and outer choices for the reverse excess.
+
+The reverse excess tends to zero precisely when each correct equilibrium persists in every neighborhood under all sufficiently small admissible perturbations. Necessity is immediate. Sufficiency uses a finite cover of $X(P)$ by balls of half the desired radius and the minimum tolerance of their centers. At an interior regular equilibrium with smooth targets the local branch obeys
+\[
+\dot x=(I-D_xB_P)^{-1}\dot B,\qquad \dot B_{it}=\frac{\sum_\omega\dot P_{it}(\omega)w_{it}(\omega)(g_{it}(x,\omega)-x_{it})}{\E_{P_{it}}w_{it}}.
+\]
+This follows by differentiating the fixed-point equation and applying the implicit function theorem, using extensions to an open neighborhood. If all fixed points are interior and regular, isolation plus compactness makes them finite. Their branches and the forward result give local Hausdorff continuity.
+
+\subsection*{Two agents and the same probability error}
+
+Use the Step~3 construction with $w=1$ and $H_i(x)=\gamma x_j$, $j\ne i$. At $\gamma=1$, the all-zero objective law has the whole diagonal as equilibria. Raising both probabilities to $e>0$ leaves only $(1,1)$. Forward excess is zero, reverse excess is one, and the least selection jumps. Swapping the two laws creates a diagonal at distance up to one from the unique objective point. This forward experiment changes the economy with $e$.
+
+For $\gamma<1$ both equilibria are unique. With the all-zero objective law their displacement is $e/(1-\gamma+\gamma e)$. At $\gamma=1/2$ the inverse Jacobian has maximum row sum $2$ and displacement tends to zero. At $\gamma_k=1-e_k$ it has row sum $1/e_k$ and displacement $1/(2-e_k)\to1/2$. These are continuing branches. To make both interior take the probabilities $e_k^2$ and $e_k^2+e_k$ for $e_k\le1/2$. The formula at each probability gives the same two limits and the objective inverse row sum is $1/[1-\gamma_k(1-e_k^2)]$.
+
+\section{Optimal rates and the cost of an error}\label{sec:rates}
+
+\subsection*{A formula for every power and every budget}
+
+Suppose each member has no nonzero $v\le H(v)$. For a proposed displacement $v$, define
+\[
+c_i(v)=\begin{cases}0, & v_i\le H_i(v),\\[1ex] \dfrac{v_i-H_i(v)}{\kappa_i(1-v_i)+v_i-H_i(v)}, & v_i>H_i(v).\end{cases}
+\]
+Rearrangement gives $v\le G_b(v)$ exactly when $c(v)\le e$. In that case upward iteration converges to the unique root $r\ge v$ (the root is unique by the argument in the proof of Theorem~\ref{thm:uniform}). Conversely $c(r)\le e$. Consequently for any downward closed budget set $\mathcal B$ the exact worst distance is $\sup_{v:c(v)\in\mathcal B}\|v\|$. For example a mean error budget uses $\sum_i\pi_ic_i(v)$, while a common cap uses $c_*(v)=\max_ic_i(v)$. Over any family and $0<e\le1$ the best constant for exponent $\alpha>0$ is
+\begin{equation}\label{eq:constant}
+C_\alpha=\sup_{(H,\kappa),\,v\ne0}\frac{\|v\|}{c_*(v)^\alpha}.
+\end{equation}
+No equilibrium computation enters \eqref{eq:constant}. The largest possible exponent in the sense of a supremum is $\liminf_{c_*\downarrow0}\log\|v\|/\log c_*$ over these primitives. Indeed each smaller exponent bounds the ratio near zero and each larger one fails along a sequence. Equation~\eqref{eq:constant} tests attainment at the endpoint. For arbitrary multiplicity use $\inf_{G_b(u)\le u}\|u\|=\|r\|$ instead. For any varying weighted metric, uniform robustness is equivalent to the existence, for each $a>0$, of a common positive cap and such a supersolution of norm below $a$ in every class; this is a reformulation of the definition, not a test on the primitives like Theorem~\ref{thm:uniform}.
+
+\subsection*{Clipped linear networks}
+
+For $H(v)=\min(\one,Av)$, $A\ge0$ with zero diagonal, robustness at fixed $A$ is equivalent to spectral radius $\rho(A)<1$. Below one, $(I-A)^{-1}=\sum_{j\ge0}A^j\ge0$ rules out nonzero postfixed vectors. At or above one, scale a nonnegative Perron vector into the cube to obtain one. Below one, writing $D=\mathrm{diag}(\one-b)$,
+\[
+r\le(I-DA)^{-1}b,\quad\text{with equality whenever } A(I-DA)^{-1}b\le\one\ \text{(no clipping binds)};
+\]
+and $r\le e(I-A)^{-1}\kappa$ for a common cap $e$.
+The last inequality always holds below the threshold by $r\le e\kappa+Ar$. As $e\downarrow0$, clipping disappears and $r/e\to(I-A)^{-1}\kappa$. The best exponent is one, with global constant $\|(I-A)^{-1}\kappa\|$. Take its supremum for a family of subcritical networks. For $A=\beta W$ and row-stochastic $W$, common $\kappa$ gives $\kappa/(1-\beta)$. Here $\beta$ can be the discount on a future peer target.
+
+Even $\rho(A)=0$ in every economy does not suffice across dimensions. On a chain $H_1=0$, $H_i(v)=v_{i-1}$ with $\kappa=1$, $r_i=1-(1-e)^i$. Choosing $n=\lceil1/e\rceil$ gives a last-node limit $1-\exp(-1)$ and mean limit $\exp(-1)$ by summing the geometric series.
+
+\section{Nonlinear rates and unequal influence}\label{sec:nonlinear}
+
+\subsection*{Power laws, slower rates and jumps}
+
+For $n\ge2$ take $H_i(v)=h(\max_{j\ne i}v_j)$ with common $\kappa$. The root is constant by iteration from zero. Denote its value by $z$. For increasing subadditive $h$ with $h(0)=0$, it is the first solution of $z=b+(1-b)h(z)$.
+
+\begin{corollary}[Common peer response]\label{cor:row}
+Let $n\ge2$, $H_i(v)=h(\max_{j\ne i}v_j)$ with $h:[0,1]\to[0,1]$ continuous, nondecreasing and subadditive, $h(0)=0$, a common stake ratio $\kappa$ and a common cap $e$. The exact class supremum of each excess and of Hausdorff distance is the least solution $z$ of $z=b+(1-b)h(z)$ in $[0,1]$, $b=\kappa e/(1-e+\kappa e)$, and it is attained. With $\kappa=1$ and $h(s)=\gamma s$, $z=e/(1-\gamma+\gamma e)$ for $0\le\gamma<1$, and $z=1$ for $\gamma=1$ and every $e>0$.
+\end{corollary}
+
+\begin{proof}
+$H$ is continuous, nondecreasing, zero at zero, ignores own coordinates and is subadditive: with $a=\max_{j\ne i}u_j$ and $c=\max_{j\ne i}v_j$, $h(\max_{j\ne i}(u_j+v_j))\le h(\min\{1,a+c\})\le h(a)+h(c)$, where for $a+c>1$ the last step uses $h(1)\le h(a)+h(1-a)\le h(a)+h(c)$. On constant vectors all $H_i$ agree, so the iterates of $G_b$ from zero are constant vectors $z_m\one$ with $z_{m+1}=b+(1-b)h(z_m)$, and $r=z\one$ with $z$ the least scalar root. Since $\|\one\|=1$, $\|r\|=z$, and Theorem~\ref{thm:exact} gives the rest. With $\kappa=1$, $b=e$ and $h(s)=\gamma s$ the equation $z=e+(1-e)\gamma z$ has the single root $e/(1-\gamma+\gamma e)$ when $\gamma(1-e)<1$, and the single root $1$ when $\gamma=1$ and $e>0$.
+\end{proof}
+
+\paragraph{Power.} Let $h(s)=s-cs^p$, $p>1$, $0<c\le1/p$. It is increasing and concave. The identity $cz^p=b(1-h(z))$ proves $z\le(\kappa e/c)^{1/p}$ on $[0,1]$, and $z/e^{1/p}\to(\kappa/c)^{1/p}$. Both exponent and global constant are optimal. As $p$ increases there is no common positive exponent across all individually robust examples.
+
+\paragraph{Logarithmic.} Set $h(0)=0$ and $h(s)=s-\exp(-1/s)$ for $s>0$. It is increasing because $\exp(-1/s)/s^2\le4\exp(-2)<1$. The ratio $\exp(-1/s)/s$ increases on $(0,1]$, so the subtracted function is superadditive there. Thus $h$ is admissible. The gap is strictly positive at every $s>0$, yet $\exp(-1/z)=b(1-h(z))$ gives $z\sim1/\log(1/e)$. A uniform guarantee can hold without any power rate.
+
+\paragraph{Multiple roots.} At $h(s)=s$, $z=1$ for any $e>0$. More subtly let $h(s)=0.9s+0.4\,\dist(s,0.4\mathbb Z)$. Distance to this additive group is subadditive and $1$-Lipschitz, so $h$ is increasing and subadditive. Its first and last positive fixed points are $0.32$ and $0.64$ by linear interpolation on successive intervals of length $0.2$ (there is a third positive fixed point, $8/15$, between them). For small positive errors the first root approaches $0.32$ because $h(s)\ge s$ up to that point and $h(s)<s$ immediately to its right. Replacing the limit by the greatest unforced root would overstate the jump.
+
+\subsection*{A minority with disproportionate influence}
+
+Let $H_i(v)=v_j$ on a directed cycle, with predecessor $j$. One positive error anywhere forces all entries of $r$ to one by going around the cycle, for every $\kappa$. The maximum raw error can tend to zero and the mean is smaller by a factor $n$. In a star with $H_1=0$, $H_i(v)=\gamma v_1$ for $i>1$ and unit weights ($\kappa=1$), an error $e$ at the center has mean effect $e[1+(n-1)\gamma]/n$, versus $e/n$ at one leaf. For general $\kappa$ replace $e$ by $b(e)=\kappa e/(1-e+\kappa e)$; the ratio $1+(n-1)\gamma$ is unchanged. Here the center matters for weighting even under uniform stability. For a subcritical linear network and aggregate weights $\lambda$, the local marginal effects are the entries of $\lambda^\top(I-A)^{-1}\mathrm{diag}(\kappa)$. If a budget weights costs by $\pi_i>0$, the largest effect per unit cost is the largest entry divided by its own $\pi_i$, by linear optimization. The nonlinear budget formula in Section~\ref{sec:rates} handles finite errors.
+
+\subsection*{When errors cancel}
+
+Here is a separate random experiment with one type and unit stakes. Let the binary signs $S_i$ have objective means zero. Take $g_i=1/2+\sum_jA_{ij}(x_j-1/2)+a_iS_i$, where $A$ is nonnegative with zero diagonal, maximum row sum below one and $0<a_i\le(1-\sum_jA_{ij})/2$. The true signs are independent and fair. Across economies, agent $i$ shifts the probability of its positive sign by $e_iZ_i$, $e_i\le1/2$, leaving other marginals independent and unchanged. With probability $\theta$ use one common fair sign for all $Z_i$, otherwise use independent fair signs. This draw is independent of payoff signs.
+
+For $m^\top=\lambda^\top(I-A)^{-1}\mathrm{diag}(2a_ie_i)$, the aggregate shift is $m^\top Z$. Its variance is $(1-\theta)\sum_im_i^2+\theta(\sum_im_i)^2$ by expanding cross products. Perfect alignment attains the largest absolute shift. Diffuse weights average out independent errors, while a central agent can keep $\sum_im_i^2$ large. The same joint law can be redrawn each period for independent repetitions of the static economy.
+
+\section{How critical sectors compound errors}\label{sec:critical}
+
+A useful refinement of the power calculation allows different sectors to be close to instability for different reasons. Let $A$ be a fixed nonnegative matrix with zero diagonal. Set $H_i(v)=\phi_i((Av)_i)$ with continuous increasing subadditive $\phi_i:[0,\infty)\to[0,1]$, $\phi_i(0)=0$ and $0<\phi_i(s)<s$ for $s>0$. Assume
+\[
+\phi_i(s)=s-c_is^{p_i}+o(s^{p_i}),\qquad c_i>0,\quad p_i>1.
+\]
+The power example in Section~\ref{sec:nonlinear} can be extended constantly after one. Partition the graph $j\to i$ when $A_{ij}>0$ into strongly connected components, ordered from upstream to downstream. Assume every diagonal block $B=A_{SS}$ has spectral radius at most one. Allow $e_i(t)\sim u_it^{a_i}$ with $u_i,a_i>0$.
+
+\begin{theorem}[Network exponents]\label{thm:network}
+Each block satisfies $r_S(t)\sim t^{\alpha_S}z_S$ coordinatewise, with $z_S>0$. Recursively take $q$ to be the minimum of the $a_i$ in $S$ and of $\alpha_D$ over direct predecessor blocks $D$. Put
+\[
+f=(\kappa_iu_i\,\one_{\{a_i=q\}})_{i\in S}+\sum_{D:\alpha_D=q,\ D\to S}A_{SD}z_D.
+\]
+If $\rho(B)<1$, then $\alpha_S=q$, $z_S=(I-B)^{-1}f$. At $\rho(B)=1$, take positive right and left Perron vectors $v,w$ of $B$, $\|v\|_\infty=1$. With $p=\min_{i\in S}p_i$,
+\[
+\alpha_S=q/p,\qquad z_S=v\left(\frac{w^\top f}{\sum_{i\in S:p_i=p}w_ic_iv_i^p}\right)^{1/p}.
+\]
+\end{theorem}
+
+\begin{proof}
+(i) $H$ is admissible: it is monotone and subadditive because each $\phi_i$ is increasing and subadditive and $A\ge0$, and it ignores own coordinates because $A$ has zero diagonal.
+
+(ii) No nonzero $v$ satisfies $v\le H(v)$. In such a $v$ take the first block $S$ (in upstream order) where $v$ is nonzero; then $(Av)_S=Bv_S$ and $y=v_S$ satisfies $0\ne y\le\phi(By)\le By$. If $\rho(B)<1$, then $(I-B)y\le0$ and $(I-B)^{-1}\ge0$ give $y\le0$, a contradiction. If $\rho(B)=1$, then $B$ is irreducible with at least two nodes (a single node has $B=0$), $y\ne0$ gives $(By)_i>0$ for some $i$, and $w^\top y\le w^\top\phi(By)<w^\top By=w^\top y$, a contradiction. Hence $G_b$ has a single fixed point and $r(t)\to0$ as $t\to0$, since a limit point would be a nonzero fixed point of $H$.
+
+(iii) Induction over the blocks in upstream order. Suppose the estimates hold, with $z_D>0$, for all predecessor blocks. Write $y=r_S$, $l=\sum_{D\to S}A_{SD}r_D$, $\sigma=By+l$ and $\delta_i(\sigma_i)=\sigma_i-\phi_i(\sigma_i)$. The fixed-point equation $y=b_S+(1-b_S)\phi(\sigma)$ reads
+\[
+(I-B)y=b_S+l-\delta(\sigma)-b_S\phi(\sigma),\qquad b_S+l=t^q(f+o(1)),
+\]
+the second relation by $b_i\sim\kappa_iu_it^{a_i}$ and the inductive hypothesis. Here $f\ge0$ is nonzero: either some $a_i=q$, which gives the entry $\kappa_iu_i>0$, or some direct predecessor has $\alpha_D=q$, and then $A_{SD}z_D\ne0$ because $z_D>0$ and $D\to S$.
+
+Subcritical case. Since $(I-B)^{-1}\ge0$ and the subtracted terms are nonnegative, $y\le(I-B)^{-1}(b_S+l)=O(t^q)$. Then $\delta(\sigma)=O(t^{q\min_ip_i})=o(t^q)$ and $b_S\phi(\sigma)\le b_S\sigma=o(t^q)$, so $y=t^q((I-B)^{-1}f+o(1))$, and $(I-B)^{-1}f>0$: an irreducible $B$ has a strictly positive inverse $(I-B)^{-1}$, and a single node has $B=0$ and $f>0$.
+
+Critical case. Multiply by $w^\top$: since $b_S\phi(\sigma)=O(t^q)\,o(1)$,
+\[
+w^\top\delta(\sigma)=t^q(w^\top f+o(1)).
+\]
+If $\|y\|_\infty/t^q$ stayed bounded along a subsequence, then $\|\sigma\|=O(t^q)$ and $\delta(\sigma)=o(\|\sigma\|)=o(t^q)$, contradicting $w^\top f>0$; so $\|y\|_\infty/t^q\to\infty$. Divide the equation by $\|y\|_\infty$: every term on the right is $o(\|y\|_\infty)$, so every limiting direction $\hat y$ satisfies $(I-B)\hat y=0$, $\hat y\ge0$, $\|\hat y\|_\infty=1$, that is $\hat y=v$, and $\sigma/\|y\|_\infty\to Bv=v$. Then $w^\top\delta(\sigma)=\|y\|_\infty^p\bigl(\sum_{i\in S:p_i=p}w_ic_iv_i^p+o(1)\bigr)$, and equating this with $t^q(w^\top f+o(1))$ gives $\|y\|_\infty\sim t^{q/p}\bigl(w^\top f/\sum_{i\in S:p_i=p}w_ic_iv_i^p\bigr)^{1/p}$, hence the formula. In both cases $z_S>0$, which the next block needs.
+\end{proof}
+
+Thus two successive critical quadratic blocks turn common order-$t$ errors into order $t^{1/4}$. For a fixed norm the smallest exponent prevails, with leading constant the norm of the vector keeping only those blocks. Equation~\eqref{eq:constant} gives the exact global constant for common caps.
+
+\section{Evolving beliefs and long horizons}\label{sec:paths}
+
+Let new decision makers optimize against last period's actions, $x_{t+1}=B_{Q_t}(x_t)$, and compare with $y_{t+1}=B_{P_t}(y_t)$, starting together. Each date has the same response modulus. For this result require the two conditional laws \emph{at the histories being compared} to be within $e_t$ and the two target functions and weights to be the same. Exogenous states with matched histories suffice. A bound just at identical histories does not control different histories without a further argument.
+
+\begin{theorem}[Exact path bound]\label{thm:path}
+Let $b_t$ be \eqref{eq:root} applied to $e_t$. Then
+\begin{equation}\label{eq:path}
+d(x_t,y_t)\le r_t,\qquad r_0=0,\qquad r_{t+1}=b_t+(\one-b_t)H(r_t).
+\end{equation}
+Every date can be attained at once. For any nonnegative calendar weights $\omega_t$ with sum one and any increasing continuous loss $\ell$ on the displacement cube the exact worst value is $\sum_t\omega_t\ell(r_t)$.
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{eq:onestep} at each date to the two laws in force and induct. The all-zero law, zero starting point and subjective fresh-bit probabilities $e_{it}$ from Section~\ref{sec:proof} realize the entire sequence. Compactness bounds the loss, so the infinite series converges absolutely. This is a result about given error constraints, without any Bayesian updating assertion.
+\end{proof}
+
+For constant scalar $e$, $D_t(e)=\|r_t\|$ increases to $\|r(e)\|$. At fixed $t$ continuity implies $D_t(e)\to0$. Thus the time-first limit is $\inf_{e>0}\|r(e)\|$, and the error-first limit is zero. They agree exactly in the robust case at fixed $H$. The two-agent copying example has $D_t(e)=1-(1-e)^t$, giving one versus zero. With $\omega_t=(1-\beta)\beta^t$, $0\le\beta<1$, and linear loss $D_t$, the discounted cost here is $\beta e/(1-\beta+\beta e)$. For $H_i=\gamma v_j$ the same sum equals $\beta e/[1-\beta\gamma(1-e)]$ for unit stakes and common errors.
+
+\subsection*{Vanishing and fluctuating errors}
+
+Under Theorem~\ref{thm:uniform}, a fixed $H$ on each path suffices for \emph{uniform forgetting} across the family. Use $u,w,m,s$ from its proof and $K=\lceil1/s\rceil$. Every old difference is at most $u+Kw$. If $d\le u+kw$ with $k\ge1$, the splitting argument there gives, for effective caps at most $m/2$ (that is, raw caps at most $m/(2\sup\kappa)$, which is positive under Theorem~\ref{thm:uniform}),
+\[
+d'\le H(d)+(m/2)\one\le u+kw-(m/2)\one\le u+(k-1)w.
+\]
+Once $d\le u$ it stays there under the same caps. Hence the last $K$ small-error periods suffice, regardless of earlier observations. In particular vanishing errors erase initial differences. Conversely, if $H(v)\ge v\ne0$, the zero-bit game started at $v$ and zero need never get closer. Even one arbitrarily small common pulse can persist since $H(v/k)\ge H(v)/k$ for every integer $k\ge1$.
+
+For arbitrary oscillating caps one must use $\liminf$ and $\limsup$ of \eqref{eq:path}. They are separately sharp by joint attainment. With $H=0$ and alternating zero and positive caps they differ.
+
+\section{When learning creates instability}\label{sec:learning}
+
+Now specialize to one type, unit stakes and binary payoff risks with true probabilities $p_i$. Each agent adjusts optimally to the last profile, using a current probability $q_i$. The objective comparison stays at $x^*=B_p(x^*)$. Begin at $x^*$ with $|q_0-p|\le\delta$. The data are reported shares $s_i(x)\in[0,1]$ with $s_i(x^*)=p_i$ and $|s_i(x)-s_i(x^*)|\le J_i(|x-x^*|)$ for a continuous increasing $J:[0,1]^n\to[0,1]^n$ vanishing at zero. Agents treat those shares as representative. This is a specific adaptive learning rule for a potentially selected sample,
+\[
+q_i^+=(1-a_i)q_i+a_is_i(x),\qquad 0<a_i\le1.
+\]
+Write $r,m$ for bounds on action deviations and probability errors. Starting at $(0,\delta)$ their exact simultaneous recursion is
+\begin{equation}\label{eq:learning}
+r^+=m+(\one-m)H(r),\qquad m^+=(\one-a)m+aJ(r).
+\end{equation}
+The first inequality follows from \eqref{eq:onestep}, the second from the triangle inequality. Equality holds throughout for $p=x^*=0$, targets $H_i$ and one, $q_0=\delta$, and $s=J$. The shares are deterministic, for example exact population frequencies. This does not describe updating from single Bernoulli draws.
+
+\begin{theorem}[Feedback threshold]\label{thm:feedback}
+Let $H(r)=Ar$, $J(r)=Cr$ with nonnegative matrices of row sums at most one, all rows of both nonzero, $A$ with zero diagonal, $K=A+C$ irreducible, and at least one $a_i<1$. If $\rho(K)\le1$, every path in \eqref{eq:learning} tends to zero. If $\rho(K)>1$, every nonzero seed tends to the same positive pair $(R,CR)$, with
+\begin{equation}\label{eq:feedback}
+R=KR-(AR)(CR).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The update preserves order. At a fixed point $m=Cr$ and $r=f(r)=Kr-(Ar)(Cr)$. Since $f_i(r)=0$ exactly when $(Kr)_i=0$, a nonzero fixed point is positive. A positive left Perron vector applied to \eqref{eq:feedback} requires $\rho(K)>1$. Without such a root iteration from the top descends to zero and bounds all paths.
+
+Above one, a small positive multiple $u$ of a right Perron vector satisfies $f(u)>u$. Start at $(u,Cu)$ and iterate upward. A positive fixed point is unique because $f(\tau r)>\tau f(r)$ for $r>0$, $0<\tau<1$. For two distinct positive roots order them so that the minimum ratio is below one. Monotonicity then contradicts equality in a minimizing coordinate.
+
+Positive support follows the directed graph of $\left(\begin{smallmatrix}A & I\\ \mathrm{diag}(a)C & I-\mathrm{diag}(a)\end{smallmatrix}\right)$. It is strongly connected because each $C$ edge can be traversed through a belief node and every such node has an incoming edge. A self-loop allows paths to every node to have a common length. Thus every nonzero seed eventually dominates a sufficiently small $(u,Cu)$. Squeezing between its ascending iterates and those descending from the top proves convergence.
+\end{proof}
+
+\section{What changes at the threshold}\label{sec:threshold}
+
+\subsection*{Learning can undo or magnify the same error}
+
+For two symmetric agents let each peer have coefficient $\gamma$ in targets and $\eta$ in reports. For $\gamma+\eta>1$, \eqref{eq:feedback} gives
+\[
+R_i=\frac{\gamma+\eta-1}{\gamma\eta},\qquad (CR)_i=\eta R_i.
+\]
+Even if the strategic part alone is a strict contraction, $\gamma=3/4$, $\eta=1/2$, $a_i=1/2$ give a limiting action error of $2/3$ and belief error of $1/3$ for every positive seed, including just one mistaken agent. At each fixed date the path is continuous in that seed. For $D_t(\delta)=\|r_t\|_\infty$ with common initial cap $\delta$,
+\[
+\lim_{\delta\downarrow0}\lim_{t\to\infty}D_t(\delta)=2/3,\qquad \lim_{t\to\infty}\lim_{\delta\downarrow0}D_t(\delta)=0.
+\]
+Theorem~\ref{thm:feedback} establishes the inner limits. Reducing $\eta$ to $1/4$ eliminates all errors in the limit, including at equality $\gamma+\eta=1$. If all gains equal one, convergence can fail. Take $A$ equal to $3/4$ times the two-agent exchange matrix and $C=I/2$, which still gives irreducible $K$. From $r=(2/3,0)$, $m=(0,1/3)$, the next step exchanges the two agents and the following step returns exactly. At the first node the lower and upper limits are zero and $2/3$. This is a test of convergence from general initial conditions. The proof of Theorem~\ref{thm:feedback} needs only a strongly connected support graph with some power strictly positive.
+
+\subsection*{Small repeated contamination}
+
+Under the hypotheses of Theorem~\ref{thm:feedback}, replace $s$ in the update by $b+(\one-b)s$ for a fixed contamination vector $b=\varepsilon u$, $u\ge0$, $u\ne0$, $\varepsilon>0$ small. The bound on the reporting error becomes $b+(\one-b)Cr$, attained at $p=0$. Starting with both errors zero, the two-component recursion increases and converges by boundedness. Its limiting action error solves
+\[
+r=b+(\one-b)f(r),\qquad f(r)=Kr-(Ar)(Cr).
+\]
+For left and right positive Perron vectors $w,v$ at criticality, the three sharp limits as $\varepsilon\downarrow0$ are
+\[
+\begin{array}{ll}
+\rho(K)<1 & r/\varepsilon\longrightarrow(I-K)^{-1}u,\\[0.4ex]
+\rho(K)=1 & r/\sqrt\varepsilon\longrightarrow v\sqrt{(w^\top u)/(w^\top((Av)(Cv)))},\\[0.4ex]
+\rho(K)>1 & r\longrightarrow R.
+\end{array}
+\]
+Indeed at or below one all subsequential limits solve the unforced equation and hence vanish. Below one, $r\le\varepsilon(I-K)^{-1}u$ and substitution gives the result. At one, $w^\top((Ar)(Cr))=\varepsilon\,w^\top[u(\one-f(r))]\sim\varepsilon w^\top u$ implies $\|r\|_\infty$ is at least a positive constant times $\sqrt\varepsilon$. Dividing the equation by $\|r\|_\infty$ identifies the Perron direction, and the balance fixes its scale. Above one, after the first positive belief seed the paths dominate unforced paths from that seed. Their limits are at least $R$, so every accumulation point equals $R$.
+
+\section{Bayesian tests and self-confirmation}\label{sec:bayes}
+
+\subsection*{An experiment with endogenous information}
+
+Consider persistent binary states $\theta_i=0$ under the objective law, unit stakes, one type and $x_0=0=B_P(0)$. Agent $i$ has prior $q_{i0}\le\delta_i$ on $\theta_i=1$. Its target depends only on the profile and its own bit. After actions for date $t+1$ are chosen, a public test reveals bit $i$ with probability $h_i(x_t)$, independent of the bit. Otherwise the signal is null. The tests use independent uniform draws $U_{i,t+1}$. Test technologies are known, actions use the previous public profile and posteriors, payoffs are unobserved, and there are no other signals. Use independent subjective bit priors, with other bits given their true law. Strategies and test probabilities depend only on public histories. Hence on actual histories a null test has equal likelihood under the two own-bit states, and a revelation resets that posterior to zero. Use $\delta_i<1$ so that truth has positive prior mass. Assume $h_i$ is coordinatewise nonincreasing, and define the random bound, driven by the same independent uniforms,
+\begin{equation}\label{eq:bayes}
+\begin{aligned}
+R_0&=0,\quad M_0=\delta,\\
+R_{t+1}&=M_t+(\one-M_t)H(R_t),\\
+M_{i,t+1}&=M_{it}\,\one_{\{U_{i,t+1}>h_i(R_t)\}}.
+\end{aligned}
+\end{equation}
+
+\begin{proposition}[Exact bound under endogenous tests]\label{prop:tests}
+In this experiment $x_t\le R_t$ for every $t$ on every path, so for any integrable increasing path loss the expected loss of the actions is at most that of $(R_t)$. The bound is exact: the zero-bit and one-bit targets $H_i$ and one with prior $\delta_i$ attain it.
+\end{proposition}
+
+\begin{proof}
+Indeed $x_t\le R_t$ implies $h_i(x_t)\ge h_i(R_t)$, so survivors of actual tests form a subset of survivors in \eqref{eq:bayes}. Inequality \eqref{eq:onestep} gives the action step, and the zero-bit and one-bit targets $H_i$ and one with prior $\delta_i$ attain both steps.
+\end{proof}
+
+This proves an exact expected bound under endogenous Bayesian observation. The cap is on the initial prior, with the comparison following objective histories. For a zero-probability revelation of one one can set both conditional beliefs to one.
+
+\subsection*{A closed-form persistence test}
+
+For a single common bit and test in the symmetric version, let $z_k$ denote the deterministic no-test path. The probability of no revelation through $t$ tests equals $\prod_{k<t}(1-h(z_k))$. Its limit is positive exactly when no factor vanishes and $\sum_kh(z_k)<\infty$, by the logarithm test for infinite products. On this event the prior persists. At a limiting action with $h=0$, the predicted signal law is correct there despite wrong predictions under experiments elsewhere. This is self-confirmation with the specified feedback.
+
+For $H_i(x)=\min(2x_j,1)$, first play is $\delta>0$ and all later actions are at least the capped doubling of the previous action. Every path reaches one even with eventual exact learning. Both zero and one are correct equilibria. With $\delta=1/8$, $h(x)=(1-x)/2$, the no-test path is $0,1/8,11/32,93/128,1$, so permanent nonrevelation has probability $85527/524288$. A constant positive test probability reveals truth almost surely. With $H_i=\gamma x_j$, $\gamma<1$, actions after the revelation converge geometrically to zero.
+
+\section{The welfare that can be lost}\label{sec:welfare}
+
+Keep the welfare criterion and the evaluation law $P$ fixed when changing private beliefs. A $[0,1]$-valued criterion $W_P(x)$ that is $L_W$-Lipschitz in $d_X$ has welfare-image excesses, Hausdorff distance and shifts in best or worst values at most $\min(1,L_W\|r\|)$. Apply Section~\ref{sec:proof} to a matched pair and then to its values. This is sharp over such criteria. In the one-type construction take $W_P(x)=\min(1,L_W\lambda^\top x)$ with a nonnegative dual unit vector attaining $\lambda^\top r=\|r\|$ (take absolute values of a norming functional). To attain the maximum-value comparison use $1-W_P$. For an output index $\lambda^\top x$ with convex weights the exact bound is simply $\lambda^\top r$.
+
+\subsection*{The agents' own losses}
+
+Take a single type and first let $w_i=1$. Compare matched $x\in X(Q)$ and $y\in X(P)$. For a given agent write $A=g_i(x,\omega)$, $B=g_i(y,\omega)$, $s=H_i(r)$, $e=e_i$, so $|A-B|\le s$. Completing the square gives
+\begin{equation}\label{eq:lossdecomp}
+\Delta_i=\E_P[(x_i-A)^2-(y_i-B)^2]=(\E_{Q_i}A-\E_PA)^2+\Var_PA-\Var_PB.
+\end{equation}
+Private regret holding peers fixed is at most $e^2$. When the target variance is constant across profiles this is also the sharp objective loss bound. A zero target under $P$ with contamination by a unit target attains it. Strategic interactions can change the variance term.
+
+\begin{theorem}[Sharp loss for a downstream agent]\label{thm:loss}
+Define $p_b=\min(1/2,1-b)$, $C_s=1-(1-2s)_+^2$ and
+\[
+L(b,s)=b^2+C_sp_b(1-p_b).
+\]
+Then $|\Delta_i|\le L(e,s)$. It is attainable for an agent who responds to peers attaining the displacement and has no influence back on them, as specified in Section~\ref{sec:aggregate}.
+\end{theorem}
+
+\begin{proof}
+Take independent copies $(A',B')$. The variance increase is at most $\frac12\E f(|A-A'|)$ for $f(t)=t^2-(t-2s)_+^2$. This function is increasing and convex. The chord bound in each of $A,A'$ replaces them by independent binary variables with mean $\mu=\E_PA$, giving at most $C_s\mu(1-\mu)$. Put $p=\min(\mu,1-\mu)$. The squared bias is at most $\min(e,1-p)^2$. Their sum is maximized at $p_e$, since it increases up to that point and decreases thereafter. Interchanging $A,B$ bounds a loss decrease by $C_s/4\le L(e,s)$. This proves the absolute bound.
+\end{proof}
+
+For any nonnegative welfare weights summing to one, the weighted sum of these bounds is valid for a match in either direction. Coupling across agents can prevent simultaneous attainment at fixed network size.
+
+\section{Exact aggregate welfare and unequal stakes}\label{sec:aggregate}
+
+\subsection*{A closed form including multiplicity}
+
+Take arbitrary finite $n\ge2$, common $e,\kappa$, single types, and $H_i(v)=h(\max_{j\ne i}v_j)$ as in Section~\ref{sec:nonlinear}. Welfare is the negative of average objective weighted loss. Let $z$ be the least scalar root and $s=h(z)$.
+
+\begin{theorem}[Exact aggregate welfare loss]\label{thm:aggregate}
+The exact supremum over $n$ of \emph{each} excess between welfare images, and of their Hausdorff distance, is
+\begin{equation}\label{eq:aggregate}
+\boxed{\max_{q\in\{q_0,1\}}q\,L(e/q,s),\qquad q_0=e+(1-e)/\kappa.}
+\end{equation}
+It is a supremum over the network size, approached as the number of agents grows. When $h(v)<v$ for every $v>0$, no nonzero $v$ satisfies $v\le H(v)$, so by Section~\ref{sec:uniform} every game in this class has a unique equilibrium under each law; the attaining economies in the proof are such games, and \eqref{eq:aggregate} is then also the exact largest welfare deterioration among games with unique equilibria.
+\end{theorem}
+
+For $\kappa=1$, $e\le1/2$, the formula is $e^2+t(1-t)$, $t=\min(s,1/2)$. For example at $e=0.01$, $\gamma=0.99$ and $h(x)=\gamma x$ it is $10^{-4}+9900/39601\approx0.250094$, while private regret alone is at most $0.0001$.
+
+\begin{proof}
+For one agent write $d=\TV(P,Q_i)$ and $c$ for the mass of their common part after multiplying by $w_i$ without normalizing. Put $q=c+d$. We have $\E_Pw_i\le q$ and the normalized weighted laws have TV at most $d/q$. Apply \eqref{eq:lossdecomp} with the tilted laws and multiply by $\E_Pw_i$. This yields $qL(d/q,s)$, for $d+(1-d)/\kappa\le q\le1$. As a function of $q$ the bound equals
+\[
+\begin{cases}C_sd+(1-C_s)d^2/q, & q\le2d,\\ d^2/q+C_sq/4, & q\ge2d.\end{cases}
+\]
+These convex pieces have matching derivatives. Thus endpoints suffice. At either endpoint $q$ and $d/q$ are nondecreasing in $d$, as is $L(b,s)$ in $b$. This proves \eqref{eq:aggregate} as an upper bound at $d=e$.
+
+For reverse excess, take two mutually linked source agents from Section~\ref{sec:proof}, with objective equilibrium zero and all subjective equilibria at least $z$ in both source coordinates. Add any number of identical followers responding only to source~1. Write $\beta=e/q$, $p=p_\beta$, $t=\min(s,1/2)$. Give a follower two exclusive atoms of mass $e$, one under each law, of weight one and bits zero and one respectively. The shared mass $1-e$ has weight $(q-e)/(1-e)$, with a bit-one fraction $p/(1-\beta)$ so the normalized $P$ bit has mean $p$ and the normalized $Q$ bit has mean $p+\beta$. For $e=1$ omit the shared mass. Use independent state coordinates and change only the agent's own marginal.
+
+For bit $\theta$ and source action $v$, set the target to $\theta+(1-2\theta)[t-\min(t,h(v))]$. At zero it is the compressed bit $t+(1-2t)\theta$ and at $v\ge z$ it equals the bit. This realizes \eqref{eq:lossdecomp} with the required weighted change. For forward excess swap only the source probabilities and replace the square bracket by $\min(t,h(v))$. Every comparison with the designated zero-source equilibrium has this same follower change. Source contributions vanish as the follower count grows. This proves matching suprema, including cases with multiple equilibria.
+\end{proof}
+
+\subsection*{The worst case without a common stability margin}
+
+For unit stakes, let the class include all $\gamma<1$ with $h(v)=\gamma v$. Every game in each such class has a unique equilibrium. Yet at any fixed $e>0$, $\gamma z$ can be made at least $1/2$. Thus the exact supremum of average welfare loss, allowing arbitrary finite populations, is $1/4+e^2$ for $0<e\le1/2$ and $e$ for $1/2<e\le1$. At zero error the loss is zero. This jump requires a sequence of economies. The adverse welfare comparison keeps the evaluation law unchanged within each economy.
+
+\section{Fixed networks and a finite optimization}\label{sec:program}
+
+For heterogeneous one-type games there is also an exact answer for intrinsic welfare on a given network under uniqueness. It can be evaluated as a finite optimization even with unequal stakes and cycles. Choose fixed weights $\lambda_i\ge0$, $\sum_i\lambda_i=1$. Let $x,y$ vary over the cube. For each $i$, use three probability laws $\mu_i,\nu_i,\xi_i$ on triples
+\[
+(a,b,w)\in[0,1]^2\times[1/\kappa_i,1],\qquad |a-b|\le H_i(|x-y|).
+\]
+Write $P_i=(1-e_i)\mu_i+e_i\nu_i$ and $Q_i=(1-e_i)\mu_i+e_i\xi_i$. Impose
+\begin{equation}\label{eq:program-eq}
+\E_{Q_i}w(a-x_i)=0,\qquad \E_{P_i}w(b-y_i)=0.
+\end{equation}
+Maximize either sign of
+\begin{equation}\label{eq:program-obj}
+\sum_i\lambda_i\E_{P_i}w\left[(x_i-a)^2-(y_i-b)^2\right].
+\end{equation}
+
+\begin{proposition}[Exact finite program]\label{prop:program}
+It suffices to use four atoms for $\mu_i$, three for $\nu_i$ and two for $\xi_i$, per agent. The maximum is attained and equals the supremum, over all one-type games with the given $H$, $\kappa$ and $e$ and over all pairs $x\in X(Q)$, $y\in X(P)$, of the weighted objective loss change. When $H$ has only the zero fixed point it is therefore exact for the selected and set comparisons too.
+\end{proposition}
+
+\begin{proof}
+From any pair, project the state into $(g_i(x),g_i(y),w_i)$. The common part has mass at least $1-e_i$. Retain exactly that amount and split the residuals to obtain the displayed representation. Equations~\eqref{eq:program-eq} are optimality. The shared law needs only the three moments in \eqref{eq:program-eq}--\eqref{eq:program-obj}, the $P$-residual needs two, and the $Q$-residual needs one. Carath\'eodory's convex hull theorem gives the asserted support sizes, with zero-weight components arbitrary. The probability simplexes and atom coordinates have compact domains and all constraints are closed.
+
+Conversely use a product objective law on these triples, changing only the agent's own marginal under its subjective law. For that state, define
+\[
+g_i(z)=\min\{1,\ a+H_i(|z-x|),\ b+H_i(|z-y|)\}.
+\]
+The support restriction gives its values $a,b$ at $x,y$. The difference inequality in Section~\ref{sec:frontier}, the coordinate triangle inequality and preservation of a common modulus by a minimum give \eqref{eq:modulus}. Each target ignores own action. The equations ensure both profiles are equilibria, and the objective realizes \eqref{eq:program-obj}.
+\end{proof}
+
+\paragraph{Scope.} This is a global optimization over real numbers. It need not be convex. With multiple equilibria its unrestricted pairs can give a larger answer than nearest-set matching. Theorem~\ref{thm:aggregate} handles that distinction for the common row class with varying population.
+
+\section{Regret from retaining the old policy}\label{sec:regret}
+
+For a finite menu, let $V_R(j)$ be policy $j$'s value with private law $R$, always evaluated under $P$. Use a unique outcome, the same extremal selection in increasing games, or the best or worst welfare value over equilibria. For $j_P\in\arg\max_jV_P(j)$ define
+\[
+\mathcal R=\max_jV_Q(j)-V_Q(j_P).
+\]
+If welfare lies in $[0,1]$ and is $L_W$-Lipschitz, the common bound is $\min(1,2L_W\|r\|)$ by inserting the two baseline values. Policy-specific bounds add for the two distinct policies, so the two largest matter. A baseline advantage strictly above the sum precludes reversal.
+
+For the common bound use two policies that induce the same game and differ only in their welfare criterion, with identical play, $y=0$ and $x=r$ under the least selection of Section~\ref{sec:proof}. The fixed criteria are $\clip(1/2+\eta-L_W\lambda^\top x)$ and $\clip(1/2+L_W\lambda^\top x)$ with clipping to $[0,1]$ and $\lambda$ from Section~\ref{sec:welfare}. The first wins strictly at baseline for $\eta>0$. Letting $\eta\downarrow0$ gives the bound as a supremum. In the unique class the example is independent of selection. At $\eta=0$ choose the first at the tie.
+
+\subsection*{A sharper formula for the agents' own welfare}
+
+Use the varying-size class of Section~\ref{sec:aggregate}, now with $\kappa=1$ and $h(v)<v$ for $v>0$. Policies may change targets subject to the same modulus, with the same $P,Q$ across policies. Take average quadratic loss, $s=h(z)$, $a=(1-2s)_+$, $U_*=p_e(1-p_e)$.
+
+\begin{theorem}[Exact policy loss]\label{thm:policy}
+The supremum of regret, including the choice among tied baseline optima, is
+\begin{equation}\label{eq:policy}
+e^2+U_*-\Bigl(a\sqrt{U_*}-s\Bigr)_+^2.
+\end{equation}
+For $e\le1/2$ this is $e^2+1/4-(1/2-2s)_+^2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} Let $A$ be the baseline policy, $B$ the new optimizer. Under $A$, let $V$ be the average perturbed-target variance under $P$ and $U$ the average of $\mu_i(1-\mu_i)$ for perturbed-target means $\mu_i$ under $P$. Then $V\le U$. Since $A$ is a baseline optimum, the baseline loss at $B$ is at least that at $A$, which by the proof of Theorem~\ref{thm:loss} is at least $(V-C_sU)_+$. Each target moves pointwise by at most $s$. The standard deviation is distance in $L^2(P)$ to constants, so it changes by at most $s$. Applying the Euclidean triangle inequality to the vector of standard deviations shows perturbed loss at $B$ is at least $(\sqrt{(V-C_sU)_+}-s)_+^2$.
+
+The mean squared bias at $A$ is at most $\min(e^2,g(U))$, since $g(u)=1/2+\sqrt{1-4u}/2-u$ is concave and $g(\mu(1-\mu))=\max(\mu,1-\mu)^2$. Subtract the preceding bound from $V$ plus this bias cap. The result increases weakly in $V$ because $v\mapsto(\sqrt{v_+}-s)_+^2$ is increasing and $1$-Lipschitz. Set $V=U$. The remaining upper bound is
+\[
+\min(e^2,g(U))+U-(a\sqrt U-s)_+^2.
+\]
+On $[0,U_*]$ the minimum is $e^2$ and the last two terms together are nondecreasing. If $U_*<1/4$, on $[U_*,1/4]$ the sum $g(U)+U$ is nonincreasing, while the subtracted term increases. Hence $U_*$ is optimal.
+
+\emph{Attainment.} Keep the same two sources under both policies, moving from zero to $z$. Policy $A$ uses the followers in Section~\ref{sec:aggregate} with an objective bit of mean $p_e$ and a subjective increase $e$. Their baseline loss is $a^2U_*$ and perturbed loss is $e^2+U_*$. Introduce independent fair signs $\sigma$ whose probabilities are unchanged by the same subjective laws. Policy $B$ uses target
+\[
+\tfrac12+\sigma\bigl[m-\min(m,h(v))\bigr],\qquad m=a\sqrt{U_*},
+\]
+where $v$ is the action of the first source. Its baseline loss is $m^2$ and perturbed loss is $(m-s)_+^2$. These are admissible targets and the source losses cancel between policies. Choose $A$ at the baseline tie. Taking the follower share to one proves \eqref{eq:policy}. For positive regret one can increase $m$ slightly when $m<1/2$ for strict baseline choice. If $m=1/2$ then $s=0$, $e\le1/2$ and shrinking the spread of the $A$ bit slightly makes the baseline choice strict with arbitrarily close regret.
+\end{proof}
+
+\subsection*{Output, inflation, financial distress and transmission}
+
+The following implications use stated measurement equations without empirical calibration. Let normalized output be $Y=\lambda^\top x$ with $\lambda\ge0$ and inflation $\pi=\pi_0+c^\top x$ with fixed coefficients. Under a common objective distribution of public shocks and a measurable matched pair in each shock (finite shocks suffice),
+\[
+|\Delta Y|\le\lambda^\top r,\qquad |\Delta\pi|\le|c|^\top r.
+\]
+Each standard deviation changes by at most the corresponding bound by the same distance-to-constants argument. If inflation lies in a fixed interval of width $\bar B$, its variance shift is at most $\bar B|c|^\top r$ since each standard deviation is at most $\bar B/2$. For changes in the difference between two policies' outputs, add their displacement bounds. The sign survives when the baseline transmission exceeds this sum in magnitude.
+
+For distress $1_{\{Y\le k\}}$, a change of classification requires $|Y_P-k|\le d=\lambda^\top r$. Hence the absolute probability shift is at most $P(|Y_P-k|\le d)$. A density bounded by $M$ there gives $\min(1,2Md)$. A unit atom at the threshold permits a unit jump from an arbitrarily small upward move, even with unique best replies. Smooth welfare bounds alone cannot control such a threshold.
+
+Equations~\eqref{eq:aggregate} and~\eqref{eq:policy} answer different questions. Even when the regulator values exactly the agents' objective utilities, the policy loss depends on how much the best alternative improves as the original choice worsens.
+
+\section{Actions that change transition risks}\label{sec:transition}
+
+A belief cap at a common history need not hold across two different histories. Here is a separate exact calculation for that issue. Suppose a policy is selected once from a finite menu with at least two choices. Conditional on policy $j$, a finite public state evolves under the same physical law given private actions in both regimes. The initial state and reward function in $[0,1]$ are fixed. Rewards depend on the public history and policy, so they agree while those histories agree. Assume private actions under the two belief regimes induce next-state laws with TV gap at most $\eta_{jt}\in[0,1]$ at every common history. For instance a transition kernel with TV Lipschitz constant $L_{jt}$ in actions gives $\eta_{jt}=\min(1,L_{jt}\|r_{jt}\|)$ under the contemporaneous equilibrium comparison. Let $\omega_t\ge0$, $\sum_{t\ge0}\omega_t=1$, and set
+\[
+D_j=\sum_{t\ge0}\omega_t\Bigl[1-\prod_{k<t}(1-\eta_{jk})\Bigr].
+\]
+
+\begin{proposition}[Two-policy bound]\label{prop:twopolicy}
+The value change per policy is at most $D_j$. For a class restricted only by these transition caps (the agents' belief errors are not otherwise restricted in this class) the exact worst regret is $\min(1,D_{(1)}+D_{(2)})$, the sum of the two largest bounds capped at one.
+\end{proposition}
+
+\begin{proof}
+Whenever histories agree, maximally couple the next states. By induction the probability of still agreeing at $t$ is at least the product. This proves the first assertion. Insert baseline values as in Section~\ref{sec:regret}.
+
+For the two largest bounds call the policies $A,B$. Start unabsorbed, with reward zero under $A$ and $v=\min(1,D_A/(1-D_B))$ under $B$ (take one if $D_B=1$). Absorb after date $t$ with probability $\eta_{jt}$ when still unabsorbed. Under correct beliefs the absorbing reward is one for $A$ and zero for $B$. With subjective beliefs reverse these rewards by reaching the opposite absorbing states. This is implementable with a single fixed physical kernel. Use a private optimizing action $x$ equal to zero or $\eta_{jt}$ by the binary-target game $H=0$. The objective probability of jumping to the second destination is $\min(x,\eta_{jt})$, with the rest of the absorption probability assigned to the first. Absorbed states are permanent and other policies can always pay zero.
+
+Baseline values are $(D_A,(1-D_B)v)$ and new values are $(0,D_B+(1-D_B)v)$. The first policy is a baseline optimizer, and regret is $D_B+\min(1-D_B,D_A)$, as claimed, allowing baseline ties. The physical law conditional on actions and the reward attached to each state were held fixed.
+\end{proof}
+
+For a constant $\eta$ and geometric weights $(1-\beta)\beta^t$, $D=\beta\eta/(1-\beta+\beta\eta)$. The fixed-policy overlap argument behind this formula is that of Lobel and Parr (2024, Section~3.2 and Theorem~1); with no reward error, a constant transition error and values multiplied by $1-\beta$ their tight bound is exactly this $D$ (Section~\ref{sec:earlier}).
+When $\eta$ is itself derived from a strategic bound, joint sharpness requires feasibility of both constructions. Without it the composition gives only an upper bound.
+
+\subsection*{A worked example of the dynamic welfare bound}
+
+Small one-step errors in a transition law can compound into a large welfare loss. Take one decision maker with states and actions $s,a\in[0,1]$, discount factor $\beta=0.999$, utility $u(s,a)=1.5s-0.5s^2-0.0001a^2$, and next state in $\{0,1\}$. The true probability of the next state $1$ is $0.001+0.997s+0.001a$. The subjective model is a single law that omits the term $0.001a$, so at every state the true and the subjective next-state laws differ by at most $0.001$ in total variation. In both Bellman equations the terms that involve the action do not depend on $s$, so $V(1)-V(0)=1/(1-0.997\beta)=10^6/3997$. Under the true law the optimal action maximizes $0.001\beta\,(V(1)-V(0))\,a-0.0001a^2$ and equals one. Under the subjective model the action does not affect transitions, so the optimal action is zero, and at action zero the subjective law coincides with the true law; the subjective optimum therefore fits the observations it generates. Under the true law the loss from using action zero in place of one, multiplied by $1-\beta$, is the same in every state:
+\[
+0.001\beta\,(V(1)-V(0))-0.0001=\frac{9986003}{39970000}>0.2498.
+\]
+A one-step error of at most $0.001$ thus costs about a quarter of the normalized utility range. Repeated transitions are what matters: for comparison, the constant-error value bound $D=\beta\eta/(1-\beta+\beta\eta)$ of Proposition~\ref{prop:twopolicy} at $\eta=0.001$ and $\beta=0.999$ equals $999/1999$, close to one half (here the reward also depends on the action through the cost $0.0001a^2$, so Proposition~\ref{prop:twopolicy} applies only up to that term), while the one-step error is one thousandth.
+\section{Relation to earlier work}\label{sec:earlier}
+
+\subsection*{Equilibria that persist}
+
+Carbonell-Nicolau (2010, Lemma~4 and Theorem~2) shows that the equilibrium correspondence is upper hemicontinuous and that equilibria are generically essential in a class with compact strategies, quasiconcavity and payoff security conditions. The compactness argument and the persistence interpretation of Section~\ref{sec:fixed} belong to that tradition. Generic persistence gives no common error rate for our family.
+
+Kajii and Morris (1997, Proposition~5.3) show that suitable $p$-dominant equilibria survive small incomplete-information elaborations. Oyama and Tercieux (2010, Theorems~3.1 and~4.2) connect robustness to dominance solvability and robust sets to a posteriori equilibria with non-common priors, under their condition that the strict and the weak rationalizable sets coincide. These perturbations change higher-order information and ask for nearby play in an elaboration. Here the signal structure within a comparison is fixed and the conditional budget applies even at rare types. The per-type notion of closeness has a qualitative antecedent: Kajii and Morris (1998) show that two priors are strategically close, in the sense that equilibria of one have approximate equilibria of the other with approximately the same payoffs, if and only if they assign similar ex ante probabilities to all events and, with high ex ante probability, it is approximate common knowledge (common $p$-belief in the sense of Monderer and Samet, 1989) that they assign similar conditional probabilities to all events. Our cap imposes closeness of conditional probabilities at every type; Section~\ref{sec:model} explains why an ex ante average is not enough. Chen, Di Tillio, Faingold and Xiong (2017) characterize the strategic impact of misspecified beliefs, and Weinstein and Yildiz (2007) show that, with rich enough payoff and belief structures, the only predictions robust to small misspecifications of interim beliefs are those that hold for all rationalizable strategies. What we add is a quantitative, attained frontier for whole equilibrium sets in the target class.
+
+Carlsson and van Damme (1993) obtain selection of the risk-dominant equilibrium by iterated dominance in two-by-two global games as private noise vanishes. The information structure changes there. Theorem~\ref{thm:exact} addresses matching under potential multiplicity.
+
+\subsection*{Perturbation and feedback bounds}
+
+Perov's vector contraction estimate, as stated in Rus and \c{S}erban (2014, Theorem~1.2(iv)), bounds the distance to a fixed point by $(I-S)^{-1}$ times a residual when $S^k\to0$. Dashkovskiy, R\"uffer and Wirth (2007) give a nonlinear small-gain theorem for networks of more than two input-to-state stable systems, with a small-gain condition on a nonlinear gain matrix; for a single $H$, our condition that no nonzero $v$ satisfies $v\le H(v)$ is of this type. Mironchenko, Kawan and Gl\"uck (2021, Proposition~7.1 and Remark~7.2) show that a uniform gap from the positive cone is equivalent to monotone bounded invertibility; on $\ell^\infty$ with the maximum norm their uniform small-gain condition is $M(a)>0$ applied to the disjoint union of the family, so the sufficiency half of Theorem~\ref{thm:uniform} follows from their Proposition~7.1. Our converse starts from small \emph{least} forced roots and recovers a uniform gap for every vector, even across changing dimensions; the economic lower construction of Section~\ref{sec:proof} is essential to it.
+
+Parise and Ozdaglar (2019, Theorem~4) bound the movement of every equilibrium of a perturbed network game by a parameter Lipschitz constant divided by a uniform block P constant at the baseline, under their Assumption~3. Their framework allows broader constraints. Our claim is an attained conditional-TV frontier and a two-way test in the specific target class, including critical nonlinear cases.
+
+\subsection*{Strong feedback and correlated errors}
+
+Muth (1961, Section~3, equations (3.18)--(3.19)) already considers cross-firm forecast correlation and altered innovation weights in a lagged market. Lucas (1972) obtains a Phillips-curve relation between prices and real output in an equilibrium model with rational expectations; different information under correct inference is compatible with $e=0$ here.
+
+Bomfim and Diebold (1997) show that strategic complementarity magnifies small departures from rational expectations. Hassan and Mertens (2017, Propositions~1.2 and~1.7 of the version of 2016 in the Federal Reserve Bank of San Francisco working paper series) describe informational externalities and the sensitivity of price informativeness to near-rational investment. Sections~\ref{sec:rates}--\ref{sec:nonlinear} distinguish deterministic heterogeneous caps, the network weights of errors, and a specified joint distribution. The phenomenon of amplification itself is established.
+
+Ballester, Calv\'o-Armengol and Zenou (2006, Theorem~1 and Remarks~2--3) link linear-quadratic equilibrium effort to network centrality below a spectral threshold; the marginal effects $\lambda^\top(I-A)^{-1}\mathrm{diag}(\kappa)$ of Section~\ref{sec:nonlinear} are of this type. Golub and Morris (2020) show that, in coordination games on networks with heterogeneous priors, outcomes depend on higher-order average expectations, determined by an interaction structure that combines the network and the agents' beliefs. Ferguson, Maheshwari, Wu and Sastry (2026, Theorem~1) compute a realized-versus-conjectured cost gap in quadratic network games under a symmetric-part bound. Their conditioning term involves the smallest singular value. Zhu and Han (2026, Proposition~2) bound cost ratios for a mean-field Berk--Nash specification. Here we evaluate both equilibrium profiles under one law and vary conditional probabilities within explicit budgets. Extending this to strategic errors about other agents' models remains open.
+
+\subsection*{Why the policy objective matters}
+
+Hansen and Sargent (2001, Section~III, Propositions~1--2) connect constrained and multiplier robust control in an adversarial drift problem under their optimization conditions. Woodford (2010, Sections~2.1--2.3 of the manuscript of 4 August 2009) uses a relative entropy penalty, a forward-looking Phillips curve and linear commitment to derive robust monetary policy. A penalty on endogenous pessimism and a hard cap on each private conditional are different experiments. Section~\ref{sec:regret} asks what is lost by retaining an old optimum. It does not optimize monetary policy in Woodford's model. Akerlof and Yellen (1985) ask whether small deviations from rationality can make significant differences to economic equilibria; Theorems~\ref{thm:loss}, \ref{thm:aggregate} and~\ref{thm:policy} give sharp constants, in the target class, for the contrast between small private losses and large aggregate effects.
+
+\subsection*{Learning and model error}
+
+Marcet and Sargent (1989, Proposition~1) prove almost sure convergence of least-squares coefficients in self-referential linear systems under their assumptions and recurrence or projection into the joint differential equation's basin. Section~\ref{sec:learning} derives a different, global threshold for reported shares. It gives no consistency result for least squares. Uniqueness arguments of this kind for monotone maps are in Kennan (2001) and Krause (1986); the threshold and the application to reported shares are ours.
+
+Fudenberg and Levine (1993, Definition~1 and Theorem~4) allow incorrect off-path beliefs and relate consistent self-confirming play to Nash outcomes under independent unitary beliefs. Esponda and Pouzo (2016, Theorems~1--2) establish existence of Berk--Nash equilibrium in every game of their framework and link stable optimized behavior in perturbed games to beliefs supported on endogenous KL minimizers. Their Theorem~3 has an erratum and is not used. Esponda and Pouzo (2021) extend the framework to misspecified Markov decision processes, and Fudenberg, Lanzani and Strack (2021) characterize the limit points of endogenous misspecified learning.
+
+Esponda, Pouzo and Yamamoto (2021, Theorem~2, as corrected by Theorem~1 of their correction of 2022) describe finite-window tracking by a differential inclusion with a nearby initial condition. Frick, Iijima and Ishii (2020, Theorem~1) already show extreme long-run mislearning from small type-distribution mistakes in social learning. Our comparison adds an attainable heterogeneous path bound and explicit noncommuting limits under different mechanisms. It does not turn \eqref{eq:learning} into Bayesian updating.
+
+Berk (1966) is a foundational source for misspecified posterior asymptotics; we cite it as such and not for a specific theorem. Kleijn and van der Vaart (2006, Theorem~2.1) give concentration about a KL target under iid sampling, testing entropy and prior mass conditions. Endogenous testing in \eqref{eq:bayes} can turn off information. No general misspecified posterior rate follows.
+
+\subsection*{A monopoly comparison}
+
+Wong (2026) evaluates worst surviving profit after experimentation when consumers use a misspecified model. His Result~1 (p.~28) gives a loss under log-linear misspecification. In his Result~3 (pp.~37--38), with exponent misspecification and low-type share $\lambda$, pooling earns $2-\lambda$ versus $\max\{1,2(1-\lambda)\}$, a gain of $\min\{\lambda,1-\lambda\}$. The seller's profit can change in either direction. These examples do not identify a conditional-TV radius or maximize the objective utility loss measured here.
+
+\subsection*{Dynamic welfare bounds}
+
+Lobel and Parr (2024, Theorem~1) bound the difference between the values of one policy run on two Markov decision processes with rewards in $[0,1]$, when for every state the two next-state laws differ by at most $\epsilon_T$ in the $L^1$ norm and the expected rewards differ by at most $\epsilon_R$ (we write $\beta$ for their discount factor):
+\[
+|V^\pi_s-\hat V^\pi_s|\le\frac{1}{1-\beta}-\frac{1-\epsilon_R}{1-\beta(1-\epsilon_T/2)},
+\]
+and they show that this bound is attained. Their proof tracks the overlap of the two state distributions, which keeps at least the fraction $1-\epsilon_T/2$ of its mass in each period. With $\epsilon_R=0$, total variation $\eta=\epsilon_T/2$ and values multiplied by $1-\beta$, their bound is exactly $\beta\eta/(1-\beta+\beta\eta)$, the constant-error case of $D_j$ in Section~\ref{sec:transition}. The first assertion of Proposition~\ref{prop:twopolicy} is therefore their overlap argument, with errors that may change with the date and the policy and with rewards that depend on the public history. Lobel and Parr (2024, Section~3.5) also bound the value loss of a policy that is optimal in the approximate model by the sum of two such value errors. What Proposition~\ref{prop:twopolicy} adds is errors that differ by date and policy, the cap at one, and the attaining example: in the class restricted only by the transition caps, the sum of the two largest $D_j$, capped at one, is attained. The formula $F(e)=e/(1-\gamma+\gamma e)$ of Corollary~\ref{cor:row} has the same denominator structure, with $\gamma$ a strategic weight rather than a discount factor.
+
+Ghosh (2025, Theorem~5) studies a related question under misspecified Bayesian learning: he bounds the welfare difference between optimized policies evaluated under one objective law.
+
+\subsection*{The series}
+
+This text is Paper~II of the series ``The Limits of Economic Policy''. Paper~I studies when a reform can pass under a monotone voting rule if voters know their own losses and compensation is limited by what successor governments will credibly pay; where that text bounds what a reform can achieve under private information about losses, the present text takes the information structure as given and bounds the effect of errors in agents' conditional probabilities. Paper~III asks how far the prediction of an untried policy can be pinned down by exact data on the policies that have been tried; its bound is the greatest fixed point of a monotone map, while the bound here is the least fixed point of one. In all three texts the bounds hold over a class of economies and are attained within it. The repositories are:
+
+\smallskip
+\noindent Paper~I: \url{https://github.com/tatashbar/limits-of-economic-reform}\\
+Paper~II: \url{https://github.com/tatashbar/limits-of-rational-expectations}\\
+Paper~III: \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}
+
+\section{What is proved and what remains open}\label{sec:open}
+
+The question in its widest form covers any model of rational expectations. The central results here concern all statewise bounded target games under the specified information and modulus restrictions. Table~\ref{tab:open} records the scope that is proved and what remains open.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{0.2\linewidth}p{0.36\linewidth}p{0.36\linewidth}}
+\toprule
+\raggedright Topic and status & \raggedright Result and where proved & \raggedright Limit and next step\tabularnewline
+\midrule
+\raggedright Equilibrium robustness; proved for the class of Section~\ref{sec:frontier} & \raggedright Theorems~\ref{thm:exact} and~\ref{thm:uniform}, Sections~\ref{sec:frontier}--\ref{sec:fixed}. Both directions, existence, selection and a necessary and sufficient uniform gap test (with bounded stake ratios). & \raggedright Extremizers use rich state spaces. Impose fixed priors with full support and test necessity again.\tabularnewline
+\addlinespace
+\raggedright Rates and moduli; proved for the class & \raggedright Corollary~\ref{cor:row} and Theorem~\ref{thm:network}, Sections~\ref{sec:rates}--\ref{sec:critical}. Exact modulus and costs, optimal powers, exact leading order at critical blocks, slow rates and jumps. & \raggedright The cost program can be nonconvex. Seek reliable approximations for large networks.\tabularnewline
+\addlinespace
+\raggedright Heterogeneous and correlated errors; proved for caps & \raggedright Sections~\ref{sec:proof}, \ref{sec:rates}--\ref{sec:nonlinear}. Joint frontier, weighted budgets, zero entries and a specified random experiment (an illustration, not a theorem). & \raggedright Optimize subject to prescribed covariances and common likelihood constraints.\tabularnewline
+\addlinespace
+\raggedright Dynamics and learning; proved for the adjustment paths, the adaptive rule \eqref{eq:learning} and the test technology of Section~\ref{sec:bayes} & \raggedright Theorems~\ref{thm:path} and~\ref{thm:feedback}, Proposition~\ref{prop:tests}, Sections~\ref{sec:paths}--\ref{sec:bayes}. Exact paths, global threshold, Bayesian testing and limit failures. & \raggedright General endogenous posterior misspecification remains open. Test noisy, partially revealing experiments.\tabularnewline
+\addlinespace
+\raggedright Welfare and policy; proved under the stated restrictions & \raggedright Theorems~\ref{thm:loss}, \ref{thm:aggregate} and~\ref{thm:policy}, Propositions~\ref{prop:program} and~\ref{prop:twopolicy}, Sections~\ref{sec:welfare}--\ref{sec:transition}. Theorem~\ref{thm:loss} is attained for a downstream agent; \eqref{eq:aggregate} is a supremum over population size; Theorem~\ref{thm:policy} assumes $\kappa=1$ and $h(v)<v$. & \raggedright Arbitrary heterogeneous multiple-equilibrium welfare matching is open. Test fixed networks with restricted policy instruments.\tabularnewline
+\bottomrule
+\end{tabular}
+\caption{What is proved and what remains open.}\label{tab:open}
+\end{table}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, \mbox{Astra~6.3} (OpenAI) and \mbox{Claude Fable~5.2} (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs and the first version of the text were obtained with Astra; separate checks, made with \mbox{Claude Fable~5.2}, went through the proofs, recomputed the examples and the numbers in exact arithmetic and compared the cited results with their sources, and led to corrections (two statements were restricted to the cases their proofs cover, three summary claims were narrowed to what the theorems show, results stated in running text were made numbered statements, several proofs were written out in full, symbols with two meanings were renamed, credits to earlier work were added and the description of several cited results was corrected). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, \mbox{Claude Fable~5.2}, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+{\sloppy\textbf{Status of the claims:} Proved in the text, with the printed numbers and examples recomputed and the statements tested on examples by programs in exact rational arithmetic: Theorem~\ref{thm:exact} (\prog{frontier/exact_error_bound.py}; its test of matching with several equilibria is in floating point), Corollary~\ref{cor:row} (\prog{headline/headline_numbers.py}, \prog{rates/nonlinear_examples.py}), Theorem~\ref{thm:path} (\prog{dynamics/path_bound.py}), Proposition~\ref{prop:tests} (\prog{dynamics/endogenous_tests.py}), Theorem~\ref{thm:loss} (\prog{welfare/downstream_loss_binary_grid.py}, \prog{welfare/welfare_random_tests.py}), Theorem~\ref{thm:aggregate} (\prog{welfare/aggregate_welfare_weighted.py}, \prog{welfare/attaining_networks.py}, \prog{welfare/welfare_numbers.py}), Proposition~\ref{prop:program} (\prog{welfare/finite_program.py}; its reduction of the number of atoms is checked in floating point), Theorem~\ref{thm:policy} (\prog{welfare/attaining_networks.py}, \prog{welfare/welfare_random_tests.py}; a further floating-point search is \prog{welfare/policy_loss_search.py}) and Proposition~\ref{prop:twopolicy} (\prog{transitions/two_policy_bound.py}, and \prog{transitions/worked_example.py} for the worked example of Section~\ref{sec:transition}). Proved in the text and tested in floating point only: Theorem~\ref{thm:uniform} (\prog{frontier/uniform_test.py}, which checks the sufficiency identity exactly and the inequalities of the splitting argument in floating point), Theorem~\ref{thm:network} (\prog{rates/network_exponents.py}, 80-digit arithmetic on one network with two critical blocks) and Theorem~\ref{thm:feedback} with the limits of Section~\ref{sec:threshold} (\prog{dynamics/feedback_threshold.py}, double precision on random networks; the two-agent numbers and the two-step cycle exactly). The claims on costs, rates and examples in Sections~\ref{sec:rates} and~\ref{sec:nonlinear} are proved in the running text and recomputed by \prog{rates/cost_function_and_linear_networks.py} and \prog{rates/nonlinear_examples.py}; the two-agent examples of Section~\ref{sec:fixed} are recomputed by \prog{headline/headline_numbers.py}; the qualitative statements of Section~\ref{sec:fixed} on a fixed economy and local branches are proved in the running text and not tested by a program. Figure~\ref{fig:displacement} is computed in floating point from closed forms (\prog{figures/worst_case_displacement.py}). No statement rests only on a proof sketch, and none is conditional on an unproved hypothesis. Quoted from earlier work and not proved here: Brouwer's fixed-point theorem, the implicit function theorem, Carath\'eodory's convex hull theorem, the Perron--Frobenius theorem, the logarithm test for infinite products; the results of the works discussed in Section~\ref{sec:earlier} are described there and are not used in the proofs.\par}
+
+\textbf{Earlier work:} The robustness of equilibria to small changes in beliefs has been studied for incomplete-information elaborations of complete-information games (Kajii and Morris, 1997; Oyama and Tercieux, 2010; Carlsson and van Damme, 1993) and for essential equilibria under payoff perturbations (Carbonell-Nicolau, 2010). Kajii and Morris (1998) characterize strategically close priors by similar ex ante probabilities together with approximate common knowledge (Monderer and Samet, 1989) of similar conditional probabilities; Chen, Di Tillio, Faingold and Xiong (2017) characterize the strategic impact of misspecified beliefs, and Weinstein and Yildiz (2007) show that predictions robust to small misspecifications of interim beliefs are only those of rationalizability. Perov's vector contraction estimate (stated in Rus and \c{S}erban, 2014, Theorem~1.2) bounds the distance to a fixed point by $(I-S)^{-1}$ times a residual; Dashkovskiy, R\"uffer and Wirth (2007) give a small-gain theorem for networks, and Mironchenko, Kawan and Gl\"uck (2021, Proposition~7.1) show that its uniform version is equivalent to monotone bounded invertibility, which gives the sufficiency half of Theorem~\ref{thm:uniform}. Parise and Ozdaglar (2019, Theorem~4) bound the movement of network equilibria under parameter changes. Ballester, Calv\'o-Armengol and Zenou (2006) link equilibrium effort to network centrality, and Golub and Morris (2020) relate equilibrium outcomes to higher-order expectations shaped by the network and by agents' priors. Amplification of small expectational errors by strategic complementarity is shown by Bomfim and Diebold (1997) and Hassan and Mertens (2017), and the question whether small deviations from rationality can make significant differences to equilibria is posed by Akerlof and Yellen (1985). Ferguson, Maheshwari, Wu and Sastry (2026) and Zhu and Han (2026) bound realized-versus-expected costs in quadratic network games with misspecified models. Robust policy under near-rational expectations is studied by Hansen and Sargent (2001) and Woodford (2010). Muth (1961) already discusses deviations from rational forecasts and Lucas (1972) derives a Phillips curve under rational expectations. Misspecified learning and self-confirming play are studied by Marcet and Sargent (1989), Fudenberg and Levine (1993), Esponda and Pouzo (2016, 2021), Esponda, Pouzo and Yamamoto (2021), Fudenberg, Lanzani and Strack (2021), Frick, Iijima and Ishii (2020), Berk (1966) and Kleijn and van der Vaart (2006); Wong (2026) studies monopoly pricing with misspecified consumers, and Ghosh (2025) bounds welfare differences under misspecified Bayesian learning. Uniqueness arguments of the kind used in Theorem~\ref{thm:feedback} for monotone maps are in Kennan (2001) and Krause (1986); the threshold and the application are ours. The tight fixed-policy value bound behind the first assertion of Proposition~\ref{prop:twopolicy} is due to Lobel and Parr (2024). What this paper adds: the exact worst-case distance between equilibrium sets under a per-type total-variation cap on conditional probabilities, attained in the class and valid with multiple equilibria; the necessity half of the uniform test, across networks of growing size; exact leading rates including critical network components; exact bounds along adjustment and learning paths; and exact worst-case welfare and policy-regret bounds. We read at the source (journal version or an earlier version) Carbonell-Nicolau (2010), Kajii and Morris (1997), Oyama and Tercieux (2010), Rus and \c{S}erban (2014), Mironchenko, Kawan and Gl\"uck (arXiv version), Parise and Ozdaglar (arXiv version), Muth (1961), Ballester, Calv\'o-Armengol and Zenou (2006), Hassan and Mertens (Federal Reserve Bank of San Francisco working paper 2016-16), Ferguson et al.\ and Zhu and Han (arXiv), Hansen and Sargent (2001), Woodford (2009 manuscript), Marcet and Sargent (1989), Fudenberg and Levine (1993), Esponda and Pouzo (arXiv version of the 2016 paper), the 2022 correction of Esponda, Pouzo and Yamamoto, Frick, Iijima and Ishii (2020), Kleijn and van der Vaart (2006), Wong (2026), Lobel and Parr (2024, arXiv version) and Ghosh (2025, version~2 of the preprint); we know Carlsson and van Damme (1993), Lucas (1972), Bomfim and Diebold (1997), Esponda and Pouzo (2021), Berk (1966), Monderer and Samet (1989), Kajii and Morris (1998), Chen et al.\ (2017), Weinstein and Yildiz (2007), Dashkovskiy et al.\ (2007), Akerlof and Yellen (1985), Fudenberg, Lanzani and Strack (2021), Golub and Morris (2020), Krause (1986) and Kennan (2001) only through abstracts, bibliographic records or other works.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in Python~3; they use the standard library and, where they import them, sympy, mpmath, numpy, scipy and matplotlib. They are at \url{https://github.com/tatashbar/limits-of-rational-expectations}, in the folder \texttt{code}, and each runs from the repository root with \texttt{python3 -I -B code/<folder>/<name>.py} and ends with the line \texttt{RESULT: PASS}; the saved outputs are in \texttt{code/outputs}, under the same base names. \prog{headline/headline_numbers.py} recomputes the numbers of the abstract and the introduction, Figure~\ref{fig:displacement} at chosen points and the two-agent examples of Section~\ref{sec:fixed}; \prog{frontier/exact_error_bound.py} tests inequality~\eqref{eq:onestep}, the attaining construction and matching with several equilibria (Theorem~\ref{thm:exact}); \prog{frontier/uniform_test.py} tests Theorem~\ref{thm:uniform}; \prog{rates/cost_function_and_linear_networks.py} checks the cost function, the best constants and the clipped linear networks of Section~\ref{sec:rates}; \prog{rates/nonlinear_examples.py} checks the power, logarithmic, multiple-root, cycle, star and cancellation examples of Section~\ref{sec:nonlinear}; \prog{rates/network_exponents.py} tests Theorem~\ref{thm:network}; \prog{dynamics/path_bound.py} tests Theorem~\ref{thm:path} and the limits after it; \prog{dynamics/feedback_threshold.py} tests Theorem~\ref{thm:feedback} and Section~\ref{sec:threshold} (it runs about nine minutes); \prog{dynamics/endogenous_tests.py} tests Proposition~\ref{prop:tests} and the persistence example; \prog{welfare/downstream_loss_binary_grid.py} tests Theorem~\ref{thm:loss} on all binary laws of a grid; \prog{welfare/aggregate_welfare_weighted.py} checks formula~\eqref{eq:aggregate} with unequal stakes; \prog{welfare/attaining_networks.py} builds the attaining networks of Theorems~\ref{thm:aggregate} and~\ref{thm:policy} and the common-bound example of Section~\ref{sec:regret}; \prog{welfare/welfare_numbers.py} recomputes the welfare numbers; \prog{welfare/welfare_random_tests.py} tests Theorems~\ref{thm:loss}, \ref{thm:aggregate} and~\ref{thm:policy} on random laws; \prog{welfare/finite_program.py} tests Proposition~\ref{prop:program}; \prog{welfare/policy_loss_search.py} searches in floating point for a violation of \eqref{eq:policy}; \prog{transitions/two_policy_bound.py} tests Proposition~\ref{prop:twopolicy} by enumeration of paths; \prog{transitions/worked_example.py} recomputes the worked example of Section~\ref{sec:transition}; and \prog{figures/worst_case_displacement.py} draws Figure~\ref{fig:displacement}. The proofs establish the results; the programs check the computed statements and test the theorems on examples.\par}
+
+\begin{thebibliography}{99}\small
+\bibitem{AkerlofYellen1985} Akerlof, G.A. and Yellen, J.L. (1985). Can small deviations from rationality make significant differences to economic equilibria? \emph{American Economic Review} 75(4), 708--720.
+\bibitem{BallesterEtAl2006} Ballester, C., Calv\'o-Armengol, A. and Zenou, Y. (2006). Who's who in networks. Wanted: the key player. \emph{Econometrica} 74(5), 1403--1417.
+\bibitem{Berk1966} Berk, R.H. (1966). Limiting behavior of posterior distributions when the model is incorrect. \emph{Annals of Mathematical Statistics} 37(1), 51--58.
+\bibitem{BomfimDiebold1997} Bomfim, A.N. and Diebold, F.X. (1997). Bounded rationality and strategic complementarity in a macroeconomic model: policy effects, persistence and multipliers. \emph{Economic Journal} 107(444), 1358--1374. Earlier version: NBER Working Paper 5482, 1996.
+\bibitem{CarbonellNicolau2010} Carbonell-Nicolau, O. (2010). Essential equilibria in normal-form games. \emph{Journal of Economic Theory} 145, 421--431. \href{https://doi.org/10.1016/j.jet.2009.06.002}{doi:10.1016/j.jet.2009.06.002}.
+\bibitem{CarlssonVanDamme1993} Carlsson, H. and van Damme, E. (1993). Global games and equilibrium selection. \emph{Econometrica} 61(5), 989--1018.
+\bibitem{ChenEtAl2017} Chen, Y.-C., Di Tillio, A., Faingold, E. and Xiong, S. (2017). Characterizing the strategic impact of misspecified beliefs. \emph{Review of Economic Studies} 84(4), 1424--1471.
+\bibitem{DashkovskiyEtAl2007} Dashkovskiy, S., R\"uffer, B.S. and Wirth, F.R. (2007). An ISS small gain theorem for general networks. \emph{Mathematics of Control, Signals, and Systems} 19, 93--122.
+\bibitem{EspondaPouzo2016} Esponda, I. and Pouzo, D. (2016). Berk--Nash equilibrium: a framework for modeling agents with misspecified models. \emph{Econometrica} 84(3), 1093--1130. \href{https://arxiv.org/abs/1411.1152}{arXiv:1411.1152} (version 4, 2019).
+\bibitem{EspondaPouzo2021} Esponda, I. and Pouzo, D. (2021). Equilibrium in misspecified Markov decision processes. \emph{Theoretical Economics} 16(2), 717--757. \href{https://doi.org/10.3982/TE3843}{doi:10.3982/TE3843}.
+\bibitem{EspondaPouzoYamamoto2021} Esponda, I., Pouzo, D. and Yamamoto, Y. (2021). Asymptotic behavior of Bayesian learners with misspecified models. \emph{Journal of Economic Theory} 195, 105260. Corrigendum: \emph{Journal of Economic Theory} 204 (2022), 105513.
+\bibitem{FergusonEtAl2026} Ferguson, B.L., Maheshwari, C., Wu, M. and Sastry, S. (2026). Game-to-real gap: quantifying the effect of model misspecification in network games. \href{https://arxiv.org/abs/2601.16367}{arXiv:2601.16367}.
+\bibitem{FrickEtAl2020} Frick, M., Iijima, R. and Ishii, Y. (2020). Misinterpreting others and the fragility of social learning. \emph{Econometrica} 88(6), 2281--2328. \href{https://doi.org/10.3982/ECTA16981}{doi:10.3982/ECTA16981}.
+\bibitem{FudenbergEtAl2021} Fudenberg, D., Lanzani, G. and Strack, P. (2021). Limit points of endogenous misspecified learning. \emph{Econometrica} 89(3), 1065--1098.
+\bibitem{FudenbergLevine1993} Fudenberg, D. and Levine, D.K. (1993). Self-confirming equilibrium. \emph{Econometrica} 61(3), 523--545.
+\bibitem{Ghosh2025} Ghosh, A. (2025). Robust comparative statics with misspecified Bayesian learning. \href{https://arxiv.org/abs/2407.17037}{arXiv:2407.17037} (version 2, 14 March 2025). Journal version: \emph{Journal of Political Economy Microeconomics} 4(3), 982--1025 (2026), \href{https://doi.org/10.1086/737240}{doi:10.1086/737240}.
+\bibitem{GolubMorris2020} Golub, B. and Morris, S. (2020). Expectations, networks, and conventions. \href{https://arxiv.org/abs/2009.13802}{arXiv:2009.13802}.
+\bibitem{HansenSargent2001} Hansen, L.P. and Sargent, T.J. (2001). Robust control and model uncertainty. \emph{American Economic Review} 91(2), 60--66.
+\bibitem{HassanMertens2017} Hassan, T.A. and Mertens, T.M. (2017). The social cost of near-rational investment. \emph{American Economic Review} 107(4), 1059--1103. Earlier version: Federal Reserve Bank of San Francisco Working Paper 2016-16.
+\bibitem{KajiiMorris1997} Kajii, A. and Morris, S. (1997). The robustness of equilibria to incomplete information. \emph{Econometrica} 65(6), 1283--1309.
+\bibitem{KajiiMorris1998} Kajii, A. and Morris, S. (1998). Payoff continuity in incomplete information games. \emph{Journal of Economic Theory} 82(1), 267--276.
+\bibitem{Kennan2001} Kennan, J. (2001). Uniqueness of positive fixed points for increasing concave functions on $\mathbb{R}^n$: an elementary result. \emph{Review of Economic Dynamics} 4(4), 893--899.
+\bibitem{KleijnVanDerVaart2006} Kleijn, B.J.K. and van der Vaart, A.W. (2006). Misspecification in infinite-dimensional Bayesian statistics. \emph{Annals of Statistics} 34(2), 837--877. \href{https://doi.org/10.1214/009053606000000029}{doi:10.1214/009053606000000029}.
+\bibitem{Krause1986} Krause, U. (1986). Perron's stability theorem for non-linear mappings. \emph{Journal of Mathematical Economics} 15(3), 275--282.
+\bibitem{LobelParr2024} Lobel, S. and Parr, R. (2024). An optimal tightness bound for the simulation lemma. Reinforcement Learning Conference 2024. \href{https://arxiv.org/abs/2406.16249}{arXiv:2406.16249} (version 2, 25 October 2024).
+\bibitem{Lucas1972} Lucas, R.E. (1972). Expectations and the neutrality of money. \emph{Journal of Economic Theory} 4(2), 103--124.
+\bibitem{MarcetSargent1989} Marcet, A. and Sargent, T.J. (1989). Convergence of least squares learning mechanisms in self-referential linear stochastic models. \emph{Journal of Economic Theory} 48, 337--368.
+\bibitem{MironchenkoEtAl2021} Mironchenko, A., Kawan, C. and Gl\"uck, J. (2021). Nonlinear small-gain theorems for input-to-state stability of infinite interconnections. \emph{Mathematics of Control, Signals, and Systems} 33(4), 573--615. \href{https://doi.org/10.1007/s00498-021-00303-0}{doi:10.1007/s00498-021-00303-0}. Version read: \href{https://arxiv.org/abs/2007.05705}{arXiv:2007.05705} (version 4, 28 July 2021).
+\bibitem{MondererSamet1989} Monderer, D. and Samet, D. (1989). Approximating common knowledge with common beliefs. \emph{Games and Economic Behavior} 1(2), 170--190.
+\bibitem{Muth1961} Muth, J.F. (1961). Rational expectations and the theory of price movements. \emph{Econometrica} 29(3), 315--335.
+\bibitem{OyamaTercieux2010} Oyama, D. and Tercieux, O. (2010). Robust equilibria under non-common priors. \emph{Journal of Economic Theory} 145, 752--784. \href{https://doi.org/10.1016/j.jet.2009.10.009}{doi:10.1016/j.jet.2009.10.009}.
+\bibitem{PariseOzdaglar2019} Parise, F. and Ozdaglar, A. (2019). A variational inequality framework for network games: existence, uniqueness, convergence and sensitivity analysis. \emph{Games and Economic Behavior} 114, 47--82. \href{https://arxiv.org/abs/1712.08277}{arXiv:1712.08277}.
+\bibitem{RusSerban2014} Rus, I.A. and \c{S}erban, M.-A. (2014). Some existence results for a system of operatorial equations. \emph{Bulletin Math\'ematique de la Soci\'et\'e des Sciences Math\'ematiques de Roumanie} 57(105), 101--108.
+\bibitem{WeinsteinYildiz2007} Weinstein, J. and Yildiz, M. (2007). A structure theorem for rationalizability with application to robust predictions of refinements. \emph{Econometrica} 75(2), 365--400.
+\bibitem{Wong2026} Wong, P. (2026). Monopoly pricing when consumers use a misspecified model. \href{https://arxiv.org/abs/2612.09213}{arXiv:2612.09213}.
+\bibitem{Woodford2010} Woodford, M. (2010). Robustly optimal monetary policy with near-rational expectations. \emph{American Economic Review} 100(1), 274--303.
+\bibitem{ZhuHan2026} Zhu, Q. and Han, Z. (2026). Learning, misspecification, and cognitive arbitrage in linear-quadratic network games. \href{https://arxiv.org/abs/2603.17157}{arXiv:2603.17157} (version 1, 17 March 2026). Conference version: \emph{IFAC-PapersOnLine} 60(1), 97--102 (2026), \href{https://doi.org/10.1016/j.ifacol.2026.09.017}{doi:10.1016/j.ifacol.2026.09.017}.
+\end{thebibliography}
+
+\end{document}

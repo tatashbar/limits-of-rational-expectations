@@ -1,0 +1,4 @@
+[1] path bound d(x_t,y_t) <= r_t holds in 8040 exact agent-date comparisons
+[2] construction attains r_t exactly at every date (100 random instances, 10 dates)
+[3] D_t = 1-(1-e)^t exact; discounted sums: differences simplify to 0 and 0
+RESULT: PASS
