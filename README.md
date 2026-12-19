@@ -12,12 +12,22 @@ The Limits of Economic Policy — Research Series, Paper II. The series has seve
 - Paper VI: [The Limits of Market Stability: General Equilibrium and Optimal Price Adjustment under Information Delays](https://github.com/tatashbar/limits-of-market-stability), DOI added after the release.
 - Paper VII: [The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions](https://github.com/tatashbar/limits-of-mechanism-design), DOI added after the release.
 
-Tohid Atashbar. Version 2.0, 18 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25374124 (all versions). Version 2.0: https://doi.org/10.5281/zenodo.25399946
+Tohid Atashbar. Version 2.1, 19 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25374124 (all versions). Version 2.1: (added after the release)
 
 ## What this is
 
 A paper (`paper/limits_of_rational_expectations.pdf`, with its LaTeX source `paper/limits_of_rational_expectations.tex`, one file with the reference list inside, and the figures `paper/worst_case_displacement.pdf` and `paper/permanent_stock.pdf` that it includes), forty-six programs that recompute the numbers of the paper and test its theorems on examples (`code/`), and their saved outputs (`code/outputs/`).
+
+## Changes in version 2.1
+
+Version 2.1 changes only the comparison with the welfare bound of Ghosh (2025, Theorem 5) in Section 23; no statement, number, equation, figure or program changed, and the paper still has 65 pages.
+
+- **The reading of the bound.** The author of that bound has confirmed that k* in his Theorem 5 is meant as the supremum over dates of the Kullback-Leibler divergences between the distributions of the state under the two policies, as in his proof, and that the square root of the Bretagnolle-Huber step is missing from his display (17) by a slip in transcription. Section 23 now says that the statement can also be read with a one-step divergence at the same state, that under that reading the worked example lies above the right side, and that under the author's reading there is no conflict; the point is one of reading, and what the example shows is that repeated transitions matter.
+- **After Proposition 31.** One sentence says that Proposition 31 works with a one-step total variation bound while the bound of Ghosh (2025) works with a supremum over dates of Kullback-Leibler divergences, and a short passage relates the term from the gap between two policies to the Euler-residual bounds of Santos (2000), which use the optimality of one of the policies. Santos (2000) is added to the references.
+- **Programs.** Unchanged; `transitions/worked_example.py` already recomputes every number of the comparison.
+
+Version 2.0 remains available under the DOI https://doi.org/10.5281/zenodo.25399946.
 
 ## Changes in version 2.0
 

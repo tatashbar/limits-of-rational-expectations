@@ -5,9 +5,9 @@ authors:
   - family-names: "Atashbar"
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
-version: "2.0"
+version: "2.1"
 doi: "10.5281/zenodo.25374124"
-date-released: "2026-12-18"
+date-released: "2026-12-19"
 license: CC-BY-4.0
 repository-code: "https://github.com/tatashbar/limits-of-rational-expectations"
 abstract: "The Limits of Economic Policy - Research Series, Paper II (one of seven papers of the series; the README lists them). Paper I: \"The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation\" (https://github.com/tatashbar/limits-of-economic-reform, doi:10.5281/zenodo.25374272). Paper III: \"The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation\" (https://github.com/tatashbar/limits-of-policy-counterfactuals, doi:10.5281/zenodo.25372833). How far can equilibria move when each type's conditional probabilities are wrong by at most e in total variation? For quadratic losses around peer-set targets, a least fixed point gives the attained worst-case distance between equilibrium sets under correct and wrong beliefs; it is e/(1 - gamma + gamma e) when at least two agents with equal stakes have targets moving at most gamma < 1 times the largest peer change. We extend this to constrained scalar choices, bound within a factor of two what one shared statistical model can do, and give exact welfare and regret bounds. When investment buys a chance of a conclusive test, learning corrects the belief, not the stock built before it: for a worthless project, with a permanent stock, a test probability equal to investment and no cleanup cost for the investor, the worst expected long-run price gap tends to 1 - exp(-1) as the error vanishes, though at each fixed date it tends to zero. Charging the investor a fixed share of cleanup costs makes this gap of order e as the error vanishes, or sqrt(e) if the test probability is the square root of investment. Not yet peer reviewed."

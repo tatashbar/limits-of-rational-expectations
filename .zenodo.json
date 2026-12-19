@@ -2,7 +2,7 @@
   "title": "The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-18",
+  "publication_date": "2026-12-19",
   "creators": [
     {
       "name": "Atashbar, Tohid",
@@ -19,7 +19,7 @@
     "irreversibility",
     "network games"
   ],
-  "version": "2.0",
+  "version": "2.1",
   "license": "cc-by-4.0",
   "access_right": "open",
   "related_identifiers": [
@@ -130,6 +130,11 @@
     },
     {
       "identifier": "10.1006/game.1997.0615",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1111/1468-0262.00165",
       "relation": "cites",
       "scheme": "doi"
     },
