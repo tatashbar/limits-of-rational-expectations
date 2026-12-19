@@ -7,10 +7,10 @@ The Limits of Economic Policy — Research Series, Paper II. The series has seve
 - Paper I: [The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation](https://github.com/tatashbar/limits-of-economic-reform), DOI https://doi.org/10.5281/zenodo.25374272 (all versions).
 - Paper II (this repository): [The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare](https://github.com/tatashbar/limits-of-rational-expectations), DOI https://doi.org/10.5281/zenodo.25374124 (all versions).
 - Paper III: [The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation](https://github.com/tatashbar/limits-of-policy-counterfactuals), DOI https://doi.org/10.5281/zenodo.25372833 (all versions).
-- Paper IV: [The Limits of Economic Aggregation: Heterogeneous Agents, Policy Switching, and Sharp Approximation Bounds](https://github.com/tatashbar/limits-of-economic-aggregation), DOI added after the release.
-- Paper V: [The Predictive Limits of Nash Equilibrium: Learning, Information, and Equilibrium Selection](https://github.com/tatashbar/predictive-limits-of-nash-equilibrium), DOI added after the release.
-- Paper VI: [The Limits of Market Stability: General Equilibrium and Optimal Price Adjustment under Information Delays](https://github.com/tatashbar/limits-of-market-stability), DOI added after the release.
-- Paper VII: [The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions](https://github.com/tatashbar/limits-of-mechanism-design), DOI added after the release.
+- Paper IV: [The Limits of Economic Aggregation: Heterogeneous Agents, Policy Switching, and Sharp Approximation Bounds](https://github.com/tatashbar/limits-of-economic-aggregation), DOI https://doi.org/10.5281/zenodo.25400047 (all versions).
+- Paper V: [The Predictive Limits of Nash Equilibrium: Learning, Information, and Equilibrium Selection](https://github.com/tatashbar/predictive-limits-of-nash-equilibrium), DOI https://doi.org/10.5281/zenodo.25400049 (all versions).
+- Paper VI: [The Limits of Market Stability: General Equilibrium and Optimal Price Adjustment under Information Delays](https://github.com/tatashbar/limits-of-market-stability), DOI https://doi.org/10.5281/zenodo.25400051 (all versions).
+- Paper VII: [The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions](https://github.com/tatashbar/limits-of-mechanism-design), DOI https://doi.org/10.5281/zenodo.25400054 (all versions).
 
 Tohid Atashbar. Version 2.1, 19 December 2026. Not yet peer reviewed.
 DOI: https://doi.org/10.5281/zenodo.25374124 (all versions). Version 2.1: https://doi.org/10.5281/zenodo.25427768
