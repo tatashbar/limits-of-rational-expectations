@@ -14,7 +14,7 @@ The Limits of Economic Policy — Research Series, Paper II. The series has eigh
 - Paper VIII: [The Limits of AI and the Value of Human Judgment in Economic Policy](https://github.com/tatashbar/limits-of-ai-and-the-value-of-human-judgment), DOI https://doi.org/10.5281/zenodo.25435012 (all versions).
 
 Tohid Atashbar. Version 2.2, 19 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25374124 (all versions). Version 2.2: (added after the release)
+DOI: https://doi.org/10.5281/zenodo.25374124 (all versions). Version 2.2: https://doi.org/10.5281/zenodo.25435560
 
 ## What this is
 
