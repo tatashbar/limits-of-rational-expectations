@@ -2,7 +2,7 @@
 
 **Work in progress.** This text is still being revised. The latest version is always in this repository: check here for updates.
 
-The Limits of Economic Policy — Research Series, Paper II. The series has eight papers, all work in progress; for the most recent version of each, check its GitHub repository:
+The Limits of Economic Policy — Research Series, Paper II. The series has eleven papers, all work in progress; for the most recent version of each, check its GitHub repository:
 
 - Paper I: [The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation](https://github.com/tatashbar/limits-of-economic-reform), DOI https://doi.org/10.5281/zenodo.25374272 (all versions).
 - Paper II (this repository): [The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare](https://github.com/tatashbar/limits-of-rational-expectations), DOI https://doi.org/10.5281/zenodo.25374124 (all versions).
@@ -12,13 +12,22 @@ The Limits of Economic Policy — Research Series, Paper II. The series has eigh
 - Paper VI: [The Limits of Market Stability: General Equilibrium and Optimal Price Adjustment under Information Delays](https://github.com/tatashbar/limits-of-market-stability), DOI https://doi.org/10.5281/zenodo.25400051 (all versions).
 - Paper VII: [The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions](https://github.com/tatashbar/limits-of-mechanism-design), DOI https://doi.org/10.5281/zenodo.25400054 (all versions).
 - Paper VIII: [The Limits of AI and the Value of Human Judgment in Economic Policy](https://github.com/tatashbar/limits-of-ai-and-the-value-of-human-judgment), DOI https://doi.org/10.5281/zenodo.25435012 (all versions).
+- Paper IX: [The Unobservable Foundations and Limits of Macroeconomic Policy: Joint Identification of Natural Interest Rates, Potential Output, Fiscal Capacity, and Optimal Stabilization](https://github.com/tatashbar/unobservable-foundations-and-limits-of-macroeconomic-policy), DOI https://doi.org/10.5281/zenodo.25574584 (all versions).
+- Paper X: [The Distributional Foundations and Limits of Macroeconomic Policy: Household Heterogeneity, Wealth–Earnings Dependence, and Optimal Monetary and Fiscal Policy](https://github.com/tatashbar/distributional-foundations-and-limits-of-macroeconomic-policy), DOI https://doi.org/10.5281/zenodo.25574816 (all versions).
+- Paper XI: [The Limits of Monetary Diagnosis: When the Gaps Are Unknown but the Policy Is Clear. Natural Interest Rates, Potential Output, and Fiscal Capacity under Debt-Service Feedback](https://github.com/tatashbar/limits-of-monetary-diagnosis), DOI https://doi.org/10.5281/zenodo.25577768 (all versions).
 
-Tohid Atashbar. Version 2.2, 19 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25374124 (all versions). Version 2.2: https://doi.org/10.5281/zenodo.25435560
+Tohid Atashbar. Version 2.3, 23 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25374124 (all versions). Version 2.3: to be added after the release
 
 ## What this is
 
 A paper (`paper/limits_of_rational_expectations.pdf`, with its LaTeX source `paper/limits_of_rational_expectations.tex`, one file with the reference list inside, and the figures `paper/worst_case_displacement.pdf` and `paper/permanent_stock.pdf` that it includes), forty-six programs that recompute the numbers of the paper and test its theorems on examples (`code/`), and their saved outputs (`code/outputs/`).
+
+## Changes in version 2.3
+
+The series footnote and the series paragraph list Papers IX, X and XI.
+
+Version 2.2 remains available under the DOI https://doi.org/10.5281/zenodo.25435560.
 
 ## Changes in version 2.2
 
@@ -139,6 +148,6 @@ Text, data and saved outputs: CC BY 4.0. Programs: MIT. See `LICENSE`.
 
 ## How to cite
 
-Atashbar, T. (2026). *The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare.* Version 2.2, 19 December 2026. https://doi.org/10.5281/zenodo.25374124 (all versions); https://github.com/tatashbar/limits-of-rational-expectations. See `CITATION.cff`.
+Atashbar, T. (2026). *The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, Learning, and Welfare.* Version 2.3, 23 December 2026. https://doi.org/10.5281/zenodo.25374124 (all versions); https://github.com/tatashbar/limits-of-rational-expectations. See `CITATION.cff`.
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
